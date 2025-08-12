@@ -1,0 +1,226 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  Header actions Styles
+/*----------------------------------------*/
+
+// Profile contents
+.profile-card-box {
+    @include flexbox();
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px 12px;
+    flex-wrap: wrap;
+}
+
+.profile-card {
+    .profile-title {
+        font-size: clamp(2rem, 1.5rem + 2vw, 2rem);
+        margin-bottom: 10px;
+    }
+}
+
+.create-project-container {
+    position: relative;
+}
+
+.create-project-btn {
+    padding: 10px 20px;
+    background-color: #f5f7fa;
+    border: 1px solid var(--td-border-primary);
+    @include border-radius(5px);
+    cursor: pointer;
+}
+
+// buttons-dropdown-menu
+.buttons-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 5px);
+    inset-inline-end: 0;
+    width: 220px;
+    background: var(--td-white);
+    border: 1px solid rgba(171, 178, 225, 0.3);
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.2);
+    @include border-radius(8px);
+    z-index: 1;
+
+    ul {
+        list-style: none;
+        padding: 10px;
+        margin: 0;
+    }
+
+    li {
+        padding: 8px 15px;
+        cursor: pointer;
+        @include border-radius(8px);
+        @include flexbox();
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+
+        svg {
+            height: 16px;
+            width: 16px;
+        }
+
+        &:hover {
+            background-color: var(--td-alice-blue);
+        }
+    }
+}
+
+// User dropdown
+.profile-drop-info {
+    @include flexbox();
+    align-items: center;
+    gap: 10px;
+    padding: 18px 16px;
+    border-bottom: 1px solid rgba($black , $alpha: .1);
+
+    .profile-img {
+        img {
+            width: 38px;
+            height: 38px;
+            @include border-radius(50%);
+            border: 1px solid var(--td-secondary);
+        }
+    }
+
+    .profile-text {
+        line-height: 1;
+
+        .name {
+            font-size: 16px;
+            line-height: 1.2
+        }
+
+        .email {
+            font-size: 12px;
+            font-weight: 500;
+        }
+    }
+}
+
+.user-profile-drop {
+    position: relative;
+    cursor: pointer;
+
+    .profile-info {
+        @include flexbox();
+        align-items: center;
+        gap: 10px;
+
+        .profile-img {
+            flex: 0 0 auto;
+
+            img {
+                width: 36px;
+                height: 36px;
+                @include border-radius(50%);
+                border: 1px solid rgba($heading , $alpha: .2);
+            }
+        }
+
+        .profile-text {
+            line-height: 1;
+
+            @media #{$xxs} {
+                display: none;
+            }
+
+            .name {
+                font-size: 16px;
+                line-height: 1.2
+            }
+
+            .email {
+                font-size: 12px;
+                font-weight: 500;
+            }
+        }
+    }
+
+    .dropdown-menu {
+        top: calc(100% + 20px);
+        inset-inline-end: 0;
+        z-index: 9;
+        background: var(--td-white);
+        transform: translateY(-20px);
+        opacity: 0;
+        cursor: pointer;
+        visibility: hidden;
+        transition: all 0.3s cubic-bezier(0.25, 1.15, 0.35, 1.15);
+        position: absolute;
+        display: block;
+        width: 236px;
+        border-radius: 8px;
+        padding-top: 0 !important;
+        background: var(--td-white);
+        backdrop-filter: blur(48.5px);
+        padding-bottom: 0;
+
+        @media #{$xs} {
+            width: 240px;
+        }
+
+        &.show {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0px);
+        }
+    }
+
+    .profile-info-list {
+        padding: 16px 12px 16px;
+
+        .profile-info-item {
+            padding: 8px 12px;
+            display: flex;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 6px;
+        }
+
+        @media #{$xs,$sm} {
+            padding: 8px 10px;
+        }
+
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .text {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .profile-info-item {
+            &:hover {
+                background: #F3F5F9;
+                color: var(--td-heading);
+            }
+
+            &:not(:last-child) {
+                margin-bottom: 4px;
+            }
+
+            &.has-logout {
+                border-radius: 6px;
+
+                &:hover {
+                    background-color: rgba(235, 78, 92, 0.16);
+
+                    .text,
+                    .icon {
+                        color: #ED3500 !important;
+                    }
+                }
+            }
+        }
+    }
+}

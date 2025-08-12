@@ -1,0 +1,53 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* Blog styles
+/*----------------------------------------*/
+.single-blog-item {
+    .blog-thumb {
+        img {
+            width: 100%;
+            height: 251px;
+            border-radius: 8px;
+        }
+    }
+
+    .blog-contents {
+        padding-top: 25px;
+
+        .blog-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+
+            i {
+                color: var(--td-primary);
+            }
+
+            span {
+                font-size: 14px;
+                color: var(--td-text-primary);
+            }
+        }
+
+        .title {
+            margin-bottom: 14px;
+            font-size: 24px;
+
+            @media #{$xs,smd,$lg,$xl} {
+                font-size: 20px;
+            }
+
+            a {
+                &:hover {
+                    color: var(--td-primary);
+                }
+            }
+        }
+
+        .description {
+            margin-bottom: 16px;
+        }
+    }
+}

@@ -1,0 +1,183 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* Supports styles
+/*----------------------------------------*/
+
+.messages-box-wrapper {
+    background-color: #F5F7FB;
+    @include border-radius(8px);
+    padding: 24px 24px 24px;
+
+    @media #{$xs} {
+        padding: 16px 16px 16px;
+    }
+
+    .chat-text-item {
+        @include flexbox();
+        gap: 12px 16px;
+        width: 50%;
+
+        @media #{$xl,$lg,$md} {
+            width: 80%;
+        }
+
+        @media #{$sm,$xs} {
+            width: 100%;
+        }
+
+        @media #{$xs} {
+            flex-direction: column;
+        }
+
+        &:not(:last-child) {
+            margin-bottom: 30px;
+        }
+    }
+
+    .chat-text-avatar {
+        flex: 0 0 auto;
+
+        .thumb {
+            img {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+            }
+        }
+    }
+
+    .chat-text-item {
+        &.user-message {
+            flex-direction: row-reverse;
+            margin-left: auto;
+
+            @media #{$xs} {
+                flex-direction: column;
+            }
+        }
+    }
+
+
+    .message-list {
+        padding: 14px 14px;
+        background: #f1f1f1;
+        position: relative;
+
+        &.user-message {
+            background: var(--td-primary);
+            border-radius: 8px;
+
+            .description {
+                color: var(--td-white);
+            }
+
+            .timestamp {
+                color: var(--td-white);
+            }
+        }
+
+        &.support-message {
+            background: var(--td-white);
+            border-radius: 8px;
+        }
+
+        .description {
+            margin: 0 0 10px;
+            line-height: 28px;
+            color: rgba($heading, $alpha: 0.7);
+        }
+
+        .attachments {
+            @include flexbox();
+            gap: 8px;
+            margin-top: 5px;
+            flex-wrap: wrap;
+
+            .attachment {
+                padding: 10px 14px;
+                font-size: 14px;
+                @include flexbox();
+                align-items: center;
+                gap: 10px;
+                background: #eef3ff;
+                @include border-radius(6px);
+            }
+        }
+
+        .author {
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba($heading, $alpha: 0.8);
+        }
+
+        .timestamp {
+            display: block;
+            text-align: right;
+            font-size: 14px;
+            line-height: 20px;
+            letter-spacing: -0.03em;
+        }
+    }
+}
+
+.attachment-show-previews {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: rem(15);
+
+    .preview {
+        position: relative;
+        overflow: hidden;
+        box-sizing: border-box;
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        padding: 8px 8px 8px 8px;
+        gap: 10px;
+        isolation: isolate;
+        height: 60px;
+        background: rgba($black, $alpha: .04);
+        border: 1px solid rgba($black, $alpha: .01);
+        backdrop-filter: blur(10px);
+        border-radius: 8px;
+        padding-inline-end: 35px;
+
+        img {
+            border-radius: rem(6);
+            width: 46px;
+            height: 46px;
+            object-fit: cover;
+        }
+
+        span {
+            font-size: rem(12);
+            word-wrap: break-word;
+        }
+
+        .text {
+            word-wrap: break-word;
+            white-space: nowrap;
+            width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .remove {
+            position: absolute;
+            top: rem(5);
+            inset-inline-end: 5px;
+            background: var(--td-danger);
+            color: var(--td-white);
+            border: none;
+            border-radius: 50%;
+            width: rem(20);
+            height: rem(20);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+    }
+}

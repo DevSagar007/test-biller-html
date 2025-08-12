@@ -1,0 +1,49 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* Footer copyright style
+/*----------------------------------------*/
+.footer-copyright-area {
+    border-top: 1px solid rgba($heading, $alpha: 0.1);
+}
+
+.footer-copyright {
+    @include flexbox();
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 30px;
+    padding: 20px 0;
+
+    @media #{$xs,$sm} {
+
+        justify-content: center;
+    }
+}
+
+.copyright-link {
+    ul {
+        @include flexbox();
+        gap: 10px;
+        flex-wrap: wrap;
+
+        li {
+            list-style: none;
+            font-size: 15px;
+
+            a {
+                &:hover {
+                    color: var(--td-primary);
+                }
+            }
+        }
+    }
+}
+
+.copyright-text {
+    p {
+        font-size: 15px;
+        font-weight: 500;
+        color: rgba($heading, $alpha: 1);
+    }
+}

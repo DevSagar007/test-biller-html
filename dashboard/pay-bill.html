@@ -1,0 +1,816 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+   <meta charset="utf-8">
+   <meta http-equiv="x-ua-compatible" content="ie=edge">
+   <title>Pay Bill || Biller - Commission-Based Bill Payment Reseller Script
+   </title>
+   <meta name="description" content="">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <!-- Place favicon.ico in the root directory -->
+   <link rel="shortcut icon" type="image/x-icon" href="../assets/images/favicon.png">
+   <!-- CSS here -->
+   <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+   <link rel="stylesheet" href="../assets/css/fontawesome-pro.css">
+   <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-straight/css/uicons-regular-straight.css'>
+   <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-bold-straight/css/uicons-bold-straight.css'>
+   <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+   <link rel="stylesheet" href="../assets/css/flaticon.css">
+   <link rel="stylesheet" href="../assets/css/flag-icon.css">
+   <link rel="stylesheet" href="../assets/css/select2.css">
+   <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body class="user-dashboard">
+
+   <!--[if lte IE 9]>
+   <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+   <![endif]-->
+
+   <!-- Pre loader start -->
+   <div class="preloader">
+      <div class="spinner"></div>
+   </div>
+   <!-- Pre loader start -->
+
+   <!-- Single alert-box -->
+   <div class="alert-show-status d-none">
+      <div class="td-alert-box has-success">
+         <div class="alert-content">
+            <span class="alert-icon">
+               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="12" fill="#1FC54D" />
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                     d="M19.2635 6.55001C19.7257 7.01219 19.7257 7.76155 19.2635 8.22373L10.5845 16.9027C10.1223 17.3649 9.37297 17.3649 8.91078 16.9027L4.96578 12.9577C4.50359 12.4955 4.50359 11.7462 4.96578 11.284C5.42797 10.8218 6.17732 10.8218 6.6395 11.284L9.74764 14.3922L17.5898 6.55001C18.052 6.08782 18.8013 6.08782 19.2635 6.55001Z"
+                     fill="white" />
+               </svg>
+            </span>
+            <div class="contents">
+               <p class="alert-message">Success! Your download is completed!</p>
+            </div>
+         </div>
+         <button class="close-btn">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+               <path d="M2.5 9.5L6 6M6 6L9.5 2.5M6 6L2.5 2.5M6 6L9.5 9.5" stroke="#FB405A" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+         </button>
+      </div>
+   </div>
+
+   <!-- Page wrapper start-->
+   <div class="page-wrapper compact-wrapper">
+
+      <!-- Page header start-->
+      <div class="app-page-header">
+         <div class="app-dashboard-header">
+            <div class="left-contents d-flex align-content-center gap-3">
+               <button type="button" class="toggle-sidebar d-xl-none">
+                  <span class="bar-icon">
+                     <i class="fa-solid fa-chevron-left"></i>
+                  </span>
+               </button>
+               <div class="user-welcome-info d-none d-md-block">
+                  <h3 class="welcome-text">Good Morning, <span>Reseller!</span></h3>
+               </div>
+            </div>
+            <div class="right-contents">
+               <div class="header-right">
+                  <div class="header-quick-actions">
+                     <!-- Lang switcher -->
+                     <div class="lang-switcher">
+                        <div class="language-dropdown">
+                           <div class="language-box language-nav">
+                              <div class="translate_wrapper">
+                                    <div class="current_lang">
+                                       <div class="lang">
+                                          <span class="lang-icon"><i class="fa-solid fa-globe"></i></span>
+                                          <span class="lang-txt">English</span>
+                                          <span class="arrow"><i class="fa-regular fa-angle-down"></i></span>
+                                       </div>
+                                    </div>
+                                 <div class="more_lang">
+                                 <div class="lang selected" data-value="English (US)"><span class="lang-txt">English</span></div>
+                                 <div class="lang" data-value="Deutsch"><span class="lang-txt">Deutsch</span></div>
+                                 <div class="lang" data-value="Español"><span class="lang-txt">Español</span></div>
+                                 <div class="lang" data-value="Français"><span class="lang-txt">Français</span></div>
+                                 </div>
+                              </div>                      
+                           </div>
+                        </div>
+                     </div>
+                     
+                     <!-- Notification dropdown -->
+                     <div class="notification-panel-box">
+                        <div class="quick-action-item">
+                           <button type="button" class="action-icon notification-btn active">
+                             <i class="fi fi-bs-bell"></i>    
+                           </button>
+                        </div>
+
+                        <!-- Notification content here -->
+                        <div class="notification-panel">
+                           <div class="inner">
+                              <div class="heading-top">
+                                 <h4 class="title">Notifications</h4>
+                                 <button type="button" class="notification-btn-close notifications-dropdown-close">
+                                    <i class="fi fi-bs-cross"></i>
+                                 </button>
+                              </div>
+                              <div class="notifications-middle">
+                                 <div class="notifications-lists">
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification is-unread">
+                                          <div class="icon">
+                                          <i class="far fa-check-circle"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">Payment Successful</h5>
+                                             <p class="message">Your recent utility bill has been successfully processed</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                             <i class="far fa-times-circle"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">Payment Failed</h5>
+                                             <p class="message">We couldn’t process your bill payment. Please try again or contact support</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                              <i class="far fa-clock"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">Pending Approval</h5>
+                                             <p class="message">our fund request is pending admin approval. We’ll notify you once it’s reviewed</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                             <i class="far fa-envelope"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">New Support Reply</h5>
+                                             <p class="message">You have received a new reply from support. Click here to view the message.</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                              <i class="far fa-bell"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">System Maintenance</h5>
+                                             <p class="message">We’ll be undergoing scheduled maintenance on Sunday from 2 AM to 5 AM.</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                             <i class="far fa-user-circle"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">Fund Added</h5>
+                                             <p class="message">Your wallet has been credited with ৳2,000 via bKash</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                             <i class="far fa-credit-card"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">2FA Enabled</h5>
+                                             <p class="message">You have successfully enabled Two-Factor Authentication for extra security.</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                 </div>
+                              </div>
+                              <div class="notifications-bottom">
+                                 <div class="notifications-buttons">
+                                    <button class="td-btn btn-h-36">View All Notifications</button>
+                                    <button class="td-btn btn-black-outline btn-h-36">Mark All as Read</button>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+
+                     <!-- User Profile -->
+                     <div class="user-profile-drop">
+                        <div class="profile-info">
+                           <div class="profile-img">
+                              <img src="../assets/images/avatar/avatar-01.png" alt="user">
+                           </div>
+                           <div class="profile-text">
+                              <h6 class="name">David Warner</h6>
+                              <span class="email">@davidwarner</span>
+                           </div>
+                        </div>
+                        <div class="dropdown-menu">
+                           <div class="profie-info-wrapper">
+                              <div class="profile-drop-info">
+                                 <div class="profile-img">
+                                    <img src="../assets/images/avatar/avatar-01.png" alt="user">
+                                 </div>
+                                 <div class="profile-text">
+                                    <h6 class="name">David Warner</h6>
+                                    <span class="email">@davidwarner</span>
+                                 </div>
+                              </div>
+                              <div class="profile-info-list">
+                                 <a class="profile-info-item" href="user-change-password.html">
+                                    <span class="icon">
+                                      <i class="fi fi-bs-key"></i>
+                                    </span>
+                                    <span class="text">Change Password</span>
+                                 </a>
+                                 <a class="profile-info-item" href="user-settings.html">
+                                    <span class="icon">
+                                      <i class="fi fi-rr-settings"></i>
+                                    </span>
+                                    <span class="text">Settings</span>
+                                 </a>
+                                 <a class="profile-info-item" href="profile-2FA.html">
+                                    <span class="icon">
+                                       <i class="fi fi-rs-shield-check"></i>
+                                    </span>
+                                    <span class="text">2FA Security</span>
+                                 </a>
+                                 <a class="profile-info-item has-logout" href="../auth/sign-in.html">
+                                    <span class="icon">
+                                       <i class="fi fi-rs-sign-out-alt"></i>
+                                    </span>
+                                    <span class="text">Log Out</span>
+                                 </a>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <!-- Page header end -->
+
+      <!-- Page body start-->
+      <div class="app-page-body-wrapper">
+
+         <!-- Page sidebar start-->
+         <div class="app-sidebar-wrapper">
+            <!-- app sidebar -->
+            <div class="app-sidebar" id="sidebar">
+               <div class="main-sidebar-header">
+                  <a href="user-dashboard.html" class="sidebar-logo">
+                     <img class="main-logo" src="../assets/images/logo/logo.svg" alt="logo">
+                  </a>
+                  <button class="toggle-sidebar d-xl-none">
+                     <span class="bar-icon is-sidebar">
+                        <i class="fi fi-bs-angle-right"></i>
+                     </span>
+                  </button>
+               </div>
+               <div class="main-sidebar" id="simple-bar">
+                  <nav class="main-menu-container nav nav-pills flex-column sub-open">
+                     <ul class="main-menu">
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="user-dashboard.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                              <i class="fi fi-rr-apps"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Dashboard</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="withdraw-money.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-wallet"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Withdraw Money</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                          <a href="load-money.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-money"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Load Money</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="found-request.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                               <i class="fi fi-rr-search"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Fund Request</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide active">
+                           <a href="pay-bill.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-receipt"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Pay Bill</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="transactions.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-arrows-repeat"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Transactions</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="saved-billers.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-bookmark"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Saved Billers</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="referral-program.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-user-add"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Referral Program</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="support-tickets.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-life-ring"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Support Tickets</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="user-settings.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-settings"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Settings</span>
+                           </a>
+                        </li>
+                        <!-- has need multiLevel menu default none -->
+                        <li class="sidebar-menu-category d-none"><span class="category-name">MultiLevel</span></li>
+                        <li class="slide has-sub d-none">
+                           <a href="javascript:void(0);" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-br-angle-right"></i>
+                              </div>
+                              <span class="sidebar-menu-label">MultiLevel Menu</span>
+                              <i class="fa-regular fa-angle-down side-menu-angle"></i>
+                           </a>
+                           <ul class="sidebar-menu child1">
+                              <li class="slide">
+                                 <a href="javascript:void(0);" class="sidebar-menu-item">Level-1.0</a>
+                              </li>
+                              <li class="slide has-sub">
+                                 <a href="javascript:void(0);" class="sidebar-menu-item">Level-2.0
+                                    <i class="fa-regular fa-angle-down side-menu-angle"></i></a>
+                                 <ul class="sidebar-menu child2">
+                                    <li class="slide">
+                                       <a href="javascript:void(0);" class="sidebar-menu-item">Level-2.1</a>
+                                    </li>
+                                    <li class="slide has-sub">
+                                       <a href="javascript:void(0);" class="sidebar-menu-item">Level-2.2
+                                          <i class="fa-regular fa-angle-down side-menu-angle"></i></a>
+                                       <ul class="sidebar-menu child3">
+                                          <li class="slide">
+                                             <a href="javascript:void(0);" class="sidebar-menu-item">Level-3.0</a>
+                                          </li>
+                                          <li class="slide">
+                                             <a href="leaves-employee.html" class="sidebar-menu-item">Level-3.0</a>
+                                          </li>
+                                       </ul>
+                                    </li>
+                                 </ul>
+                              </li>
+                           </ul>
+                        </li>
+                     </ul>
+                  </nav>
+               </div>
+            </div>
+         </div>
+         <!-- Page sidebar end-->
+
+         <!-- App page body contents start -->
+         <div class="app-page-body">
+            <div class="row gy-20">
+               <div class="col-xl-12">
+                  <div class="bill-payment-area">
+                     <!-- Page title -->
+                     <div class="page-title-wrapper mb-20">
+                        <div class="page-title-inner">
+                           <div class="page-title-contents">
+                              <h5 class="page-title">Bill Payment</h5>
+                           </div>
+                        </div>
+                     </div> 
+                     <div class="row gy-50 justify-content-center">
+                        <div class="col-xxl-8 col-xl-8 col-lg-8">
+                           <div class="default-page-card">
+                              <div class="bill-payment-box">
+                                 <div class="bill-payments-filter mb-20">
+                                    <div class="filter-group">
+                                       <span class="filter-icon">
+                                          <i class="fi fi-rs-search"></i>
+                                       </span>
+                                       <input type="text" class="filter-input" placeholder="Search, Name, Account number, Category, etc...">
+                                    </div>
+                                 </div>
+                                 <div class="bill-payment-links d-none">
+                                    <ul>
+                                       <li>
+                                          <a class="active" href="#">
+                                             <span class="icon"><i class="fi fi-rs-smartphone"></i></span>
+                                             <span class="text">Mobile</span>
+                                          </a>
+                                       </li>
+                                       <li>
+                                          <a href="#">
+                                             <span class="icon"><i class="fi fi-rs-bolt"></i></span>
+                                             <span class="text">Electricity</span>
+                                          </a>
+                                       </li>
+                                       <li>
+                                          <a href="#">
+                                             <span class="icon"><i class="fi fi-rs-raindrops"></i></span>
+                                             <span class="text">Water</span>
+                                          </a>
+                                       </li>
+                                       <li>
+                                          <a href="#">
+                                             <span class="icon"><i class="fi fi-ts-fire-burner"></i></span>
+                                             <span class="text">Gas</span>
+                                          </a>
+                                       </li>
+                                       <li>
+                                          <a href="#">
+                                             <span class="icon"><i class="fi fi-bs-tv-retro"></i></span>
+                                             <span class="text">DTH</span>
+                                          </a>
+                                       </li>
+                                       <li>
+                                          <a href="#">
+                                             <span class="icon"><i class="fi fi-bs-wifi"></i></span>
+                                             <span class="text">Broadband</span>
+                                          </a>
+                                       </li>
+                                       <li>
+                                          <a href="#">
+                                             <span class="icon"><i class="fi fi-bs-menu-dots"></i></span>
+                                             <span class="text">Others</span>
+                                          </a>
+                                       </li>
+                                    </ul>
+                                 </div>
+                                 <div class="bill-payments-items">
+                                    <a href="pay-bill-form.html" class="bill-payment-card">
+                                       <div class="icon">
+                                          <i class="fi fi-rs-smartphone"></i>
+                                       </div>
+                                       <div class="contents">
+                                          <h5 class="title">Mobile Recharge</h5>
+                                          <p class="description">Recharge prepaid or postpaid mobile</p>
+                                       </div>
+                                    </a>
+                                 
+                                    <a href="pay-bill-form.html" class="bill-payment-card">
+                                       <div class="icon">
+                                          <i class="fi fi-rs-bolt"></i>
+                                       </div>
+                                       <div class="contents">
+                                          <h5 class="title">Electricity Bill</h5>
+                                          <p class="description">Pay your electricity utility charges</p>
+                                       </div>
+                                    </a>
+                                 
+                                    <a href="pay-bill-form.html" class="bill-payment-card">
+                                       <div class="icon">
+                                          <i class="fi fi-rs-raindrops"></i>
+                                       </div>
+                                       <div class="contents">
+                                          <h5 class="title">Water Bill</h5>
+                                          <p class="description">Settle water supply bills online</p>
+                                       </div>
+                                    </a>
+                                 
+                                    <a href="pay-bill-form.html" class="bill-payment-card">
+                                       <div class="icon">
+                                          <i class="fi fi-rs-wifi-alt"></i>
+                                       </div>
+                                       <div class="contents">
+                                          <h5 class="title">Internet Bill</h5>
+                                          <p class="description">Pay broadband and ISP bills</p>
+                                       </div>
+                                    </a>
+                                 
+                                    <a href="pay-bill-form.html" class="bill-payment-card">
+                                       <div class="icon">
+                                          <i class="fi fi-bs-tv-retro"></i>
+                                       </div>
+                                       <div class="contents">
+                                          <h5 class="title">Cable/DTH</h5>
+                                          <p class="description">Recharge your cable TV or DTH</p>
+                                       </div>
+                                    </a>
+                                 
+                                    <a href="pay-bill-form.html" class="bill-payment-card">
+                                       <div class="icon">
+                                          <i class="fi fi-rs-bank"></i>
+                                       </div>
+                                       <div class="contents">
+                                          <h5 class="title">Loan EMI</h5>
+                                          <p class="description">Pay monthly EMIs for your loans</p>
+                                       </div>
+                                    </a>
+                                 
+                                    <a href="pay-bill-form.html" class="bill-payment-card">
+                                       <div class="icon">
+                                          <i class="fi fi-rs-credit-card"></i>
+                                       </div>
+                                       <div class="contents">
+                                          <h5 class="title">Credit Card Bill</h5>
+                                          <p class="description">Clear outstanding credit card dues</p>
+                                       </div>
+                                    </a>
+                                 
+                                    <a href="pay-bill-form.html" class="bill-payment-card">
+                                       <div class="icon">
+                                          <i class="fi fi-rs-house-chimney"></i>
+                                       </div>
+                                       <div class="contents">
+                                          <h5 class="title">Property Tax</h5>
+                                          <p class="description">Pay municipal or city taxes</p>
+                                       </div>
+                                    </a>
+                                 
+                                    <a href="pay-bill-form.html" class="bill-payment-card">
+                                       <div class="icon">
+                                          <i class="fi fi-rs-car"></i>
+                                       </div>
+                                       <div class="contents">
+                                          <h5 class="title">Vehicle Tax</h5>
+                                          <p class="description">Renew vehicle road tax easily</p>
+                                       </div>
+                                    </a>
+                                 
+                                    <a href="pay-bill-form.html" class="bill-payment-card">
+                                       <div class="icon">
+                                          <i class="fi fi-rs-school"></i>
+                                       </div>
+                                       <div class="contents">
+                                          <h5 class="title">School Fees</h5>
+                                          <p class="description">Pay tuition or academic fees</p>
+                                       </div>
+                                    </a>
+                                 
+                                    <a href="pay-bill-form.html" class="bill-payment-card">
+                                       <div class="icon">
+                                          <i class="fi fi-rs-gas-pump"></i>
+                                       </div>
+                                       <div class="contents">
+                                          <h5 class="title">Gas Bill</h5>
+                                          <p class="description">Pay your monthly gas connection bill</p>
+                                       </div>
+                                    </a>
+                                 
+                                    <a href="pay-bill-form.html" class="bill-payment-card">
+                                       <div class="icon">
+                                          <i class="fi fi-rs-receipt"></i>
+                                       </div>
+                                       <div class="contents">
+                                          <h5 class="title">Insurance Premium</h5>
+                                          <p class="description">Pay life, health, or car insurance</p>
+                                       </div>
+                                    </a>
+                                 
+                                    <a href="pay-bill-form.html" class="bill-payment-card">
+                                       <div class="icon">
+                                          <i class="fi fi-rs-ticket"></i>
+                                       </div>
+                                       <div class="contents">
+                                          <h5 class="title">Ticket Booking</h5>
+                                          <p class="description">Book tickets for travel or events</p>
+                                       </div>
+                                    </a>
+                                 
+                                    <a href="pay-bill-form.html" class="bill-payment-card">
+                                       <div class="icon">
+                                          <i class="fi fi-rs-laptop"></i>
+                                       </div>
+                                       <div class="contents">
+                                          <h5 class="title">Online Services</h5>
+                                          <p class="description">Pay for digital or SaaS services</p>
+                                       </div>
+                                    </a>
+                                 
+                                    <a href="pay-bill-form.html" class="bill-payment-card">
+                                       <div class="icon">
+                                          <i class="fi fi-rs-shopping-cart"></i>
+                                       </div>
+                                       <div class="contents">
+                                          <h5 class="title">E-commerce Payments</h5>
+                                          <p class="description">Pay for shopping platform orders</p>
+                                       </div>
+                                    </a>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="col-xxl-4 col-xl-4 col-lg-4">
+                           <div class="default-page-card">
+                              <div class="bill-payments-left">
+                                 <div class="recent-payment-box">
+                                    <h5 class="title">Recent Payments</h5>
+                                    <ul class="recent-payment-lists">
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-smartphone"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Mobile Recharge</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-bolt"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Electricity Bill</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-raindrops"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Water Bill</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-smartphone"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Mobile Recharge</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-bolt"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Electricity Bill</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-raindrops"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Water Bill</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-smartphone"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Mobile Recharge</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-bolt"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Electricity Bill</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-raindrops"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Water Bill</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-smartphone"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Mobile Recharge</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-bolt"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Electricity Bill</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-raindrops"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Water Bill</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-smartphone"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Mobile Recharge</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-bolt"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Electricity Bill</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-raindrops"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Water Bill</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-smartphone"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Mobile Recharge</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-bolt"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Electricity Bill</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                       <li class="single-payment">
+                                          <span class="icon"><i class="fi fi-rs-raindrops"></i></span>
+                                          <div class="contents">
+                                             <h5 class="title">Water Bill</h5>
+                                             <span class="date">June 30, 2025 - 11:42 AM</span>
+                                          </div>
+                                       </li>
+                                    </ul>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <!-- App page body contents end -->
+      </div>
+      <!-- Page body end-->
+
+   </div>
+   <!-- Page wrapper end-->
+
+   <!-- JS here -->
+   <script src="../assets/js/jquery-3.7.1.min.js"></script>
+   <script src="../assets/js/bootstrap.bundle.min.js"></script>
+   <script src="../assets/js/popper.min.js"></script>
+   <script src="../assets/js/apexcharts.min.js"></script>
+   <script src="../assets/js/dashboard-script.js"></script>
+   <script src="../assets/js/sidebar-menu.js"></script>
+   <script src="../assets/js/select2.js"></script>
+   <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

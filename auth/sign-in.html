@@ -1,0 +1,183 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+   <meta charset="utf-8">
+   <meta http-equiv="x-ua-compatible" content="ie=edge">
+   <title>Sign In || Biller - Commission-Based Bill Payment Reseller Script
+</title>
+   <meta name="description" content="">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <!-- Place favicon.ico in the root directory -->
+   <link rel="shortcut icon" type="image/x-icon" href="../assets/images/favicon.png">
+   <!-- CSS here -->
+   <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+   <link rel="stylesheet" href="../assets/css/fontawesome-pro.css">
+   <link rel="stylesheet" href="../assets/css/flag-icon.css">
+   <link rel="stylesheet" href="../assets/css/select2.css">
+   <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body>
+
+   <!--[if lte IE 9]>
+   <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+   <![endif]-->
+
+   <!-- auth body-overlay -->
+   <div class="auth-overlay-bg"></div>
+
+   <!-- Pre loader start -->
+   <div class="preloader">
+      <div class="spinner"></div>
+   </div>
+   <!-- Pre loader start -->
+
+   <!-- Body main wrapper start -->
+   <main>
+
+      <!-- Authentication section start -->
+      <section class="td-authentication-section">
+         <div class="auth-right-main">
+            <div class="auth-left">
+               <div class="auth-main-contents">
+                  <div class="auth-top">
+                     <div class="auth-logo">
+                        <a href="../index.html">
+                           <img src="../assets/images/logo/logo.svg" alt="Auth Logo">
+                        </a>
+                     </div>
+                     <div class="language-box language-nav">
+                        <div class="translate_wrapper">
+                              <div class="current_lang">
+                                 <div class="lang">
+                                    <span class="lang-icon"><i class="fa-solid fa-globe"></i></span>
+                                    <span class="lang-txt">English</span>
+                                    <span class="arrow"><i class="fa-regular fa-angle-down"></i></span>
+                                 </div>
+                              </div>
+                           <div class="more_lang">
+                           <div class="lang selected" data-value="English (US)"><span class="lang-txt">English</span></div>
+                           <div class="lang" data-value="Deutsch"><span class="lang-txt">Deutsch</span></div>
+                           <div class="lang" data-value="Español"><span class="lang-txt">Español</span></div>
+                           <div class="lang" data-value="Français"><span class="lang-txt">Français</span></div>
+                           </div>
+                        </div>                      
+                     </div>
+                  </div>
+                  <div class="inner">
+                     <div class="auth-from-box">
+                     <div class="auth-from-contents">
+                        <h3>Welcome Back</h3>
+                        <p class="description">Sign in to your account and start managing your bills.</p>
+                     </div>
+                     <form action="#">
+                        <div class="row gy-20">
+                           <div class="col-xl-12">
+                              <div class="td-form-group">
+                                 <label class="input-label" for="email">Email address <span>*</span> </label>
+                                 <div class="input-field">
+                                    <input type="email" class="form-control" id="email" required>
+                                 </div>
+                                 <p class="feedback-invalid">This field is required</p>
+                              </div>
+                           </div>
+                           <div class="col-xl-12">
+                              <div class="td-form-group has-right-icon">
+                                 <label class="input-label" for="password">Password <span>*</span> </label>
+                                 <div class="input-field">
+                                    <input type="password" class="form-control password-input" id="password" required>
+                                    <span class="input-icon eyeicon">
+                                       <!-- Option 1: Image version -->
+                                       <img id="eye-icon-img" class="eye-img" src="../assets/images/icons/eye.svg" alt="eye">
+                           
+                                       <!-- Option 2: Font Awesome icon version -->
+                                       <!-- <i class="fa fa-eye" id="eye-icon-i"></i> -->
+                                    </span>
+                                 </div>
+                                 <p class="feedback-invalid">This field is required</p>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="auth-login-option mt-10 mb-30">
+                           <div class="animate-custom">
+                              <input class="inp-cbx" id="auth_remind" type="checkbox" style="display: none;">
+                              <label class="cbx" for="auth_remind">
+                                 <span>
+                                    <svg width="12px" height="9px" viewbox="0 0 12 9">
+                                       <polyline points="1 5 4 8 11 1"></polyline>
+                                    </svg>
+                                 </span>
+                                 <span>Remember me</span>
+                              </label>
+                           </div>
+                           <div class="forget-content">
+                              <span><a class="td-underline-btn" href="forgot-password.html">Forget Password</a></span>
+                           </div>
+                        </div>
+                        <div class="auth-from-btn-wrap">
+                           <button class="td-btn primary-btn w-100" type="submit">Sign In</button>
+                        </div>
+                     </form>
+                     <div class="auth-from-bottom-contents">
+                        <div class="have-auth-accounts">
+                           <p class="description">Don’t have an account? <a class="td-underline-btn" href="sign-up.html">Sign Up</a></p>
+                        </div>
+                     </div>
+                  </div>
+                  </div>
+               </div>
+            </div>
+            <div class="auth-right">
+               <div class="banner-thumb" data-background="../assets/images/auth/auth-sign-in.jpg"></div>
+            </div>
+         </div>
+      </section>
+      <!-- Authentication section end -->
+
+   </main>
+   <!-- Body main wrapper end -->
+
+   <!-- JS here -->
+   <script src="../assets/js/jquery-3.7.1.min.js"></script>
+   <script src="../assets/js/bootstrap.bundle.min.js"></script>
+   <script src="../assets/js/select2.js"></script>
+   <script src="../assets/js/main.js"></script>
+   <script>
+      // Function to toggle password visibility
+      function togglePasswordVisibility(event) {
+         const eyeIconSpan = event.currentTarget;
+         const passwordInput = eyeIconSpan.closest('.input-field').querySelector('input');
+         // For the image version
+         const eyeIconImg = eyeIconSpan.querySelector('img');
+         const eyeIconI = eyeIconSpan.querySelector('i');
+
+         // Toggle logic for the image version
+         if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+
+            if (eyeIconImg) {
+               eyeIconImg.src = "../assets/images/icons/eye-open.svg";
+            }
+            if (eyeIconI) {
+               eyeIconI.classList.replace('fa-eye', 'fa-eye-slash');
+            }
+         } else {
+            passwordInput.type = "password";
+            if (eyeIconImg) {
+               eyeIconImg.src = "../assets/images/icons/eye.svg";
+            }
+            if (eyeIconI) {
+               eyeIconI.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+         }
+      }
+      // Attach event listeners to all eye icon spans
+      document.querySelectorAll('.eyeicon').forEach(function (eyeIconSpan) {
+         eyeIconSpan.addEventListener('click', togglePasswordVisibility);
+      });
+
+   </script>
+</body>
+
+</html>

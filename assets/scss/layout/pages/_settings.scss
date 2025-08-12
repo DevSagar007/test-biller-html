@@ -1,0 +1,54 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* Settings Styles
+/*----------------------------------------*/
+
+.profile-update-avatar {
+    .thumb-wrapper {
+        position: relative;
+        width: max-content;
+
+        .thumb {
+            background: rgba($white, $alpha: 0.08);
+            border: 1px dashed rgba($white, $alpha: 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            position: relative;
+            z-index: 0;
+
+            img {
+                @include border-radius(50%);
+                width: 120px;
+                height: 120px;
+            }
+
+            &::before {
+                position: absolute;
+                content: "";
+                height: 100%;
+                width: 100%;
+                padding: 10px;
+                top: 0;
+                left: 0;
+                background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2));
+                z-index: 1;
+                @include border-radius(50%);
+            }
+        }
+
+        .edit-btn {
+            position: absolute;
+            top: 0%;
+            left: 16px;
+            width: 34px;
+            height: 34px;
+            background-color: var(--td-primary);
+            border-radius: 50%;
+            color: var(--td-white);
+            font-size: 14px;
+        }
+    }
+}

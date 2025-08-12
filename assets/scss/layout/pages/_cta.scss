@@ -1,0 +1,52 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* Cta Styles
+/*----------------------------------------*/
+
+.cta-wrapper {
+    padding: 60px 50px;
+    background: #efeceb;
+    border-radius: 8px;
+    margin-right: 50px;
+
+    @media #{$xs,$sm,$md,$lg} {
+        margin-right: 0px;
+        padding: 50px 30px;
+    }
+
+    .cta-contents {
+        margin-right: 50px;
+    }
+}
+
+.cta-from-contents {
+    .td-form-group {
+        position: relative;
+
+        .input-field {
+            input {
+                border-color: rgba($color: $heading, $alpha: 1);
+                background: transparent;
+                color: var(--td-black);
+                height: 60px;
+                padding-right: 150px;
+            }
+        }
+
+        .cta-form-btn {
+            position: absolute;
+            inset-inline-end: 6px;
+            bottom: 5px;
+
+            .td-btn {
+                padding: 0 16px;
+
+                &:hover {
+                    transform: translate3d(0, 0px, 0);
+                    color: var(--td-white);
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,63 @@
+@use '../utils' as *;
+
+/*----------------------------------------*/
+/* Section title styles
+/*----------------------------------------*/
+
+.section-subtitle {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--td-primary);
+    margin-bottom: 15px;
+    padding-left: 12px;
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 2px;
+        height: 70%;
+        background-color: var(--td-primary);
+        transform: translateY(-50%);
+        @include border-radius(2px);
+    }
+}
+
+.section-title {
+    font-size: 44px;
+    @media #{$lg} {
+        font-size: 38px;
+    }
+    @media #{$md} {
+        font-size: 36px;
+    }
+    @media #{$sm} {
+        font-size: 32px;
+    }
+    @media #{$xs} {
+        font-size: 30px;
+    }
+}
+
+.section-title-wrapper {
+    &.is-white {
+        .section-subtitle {
+            color: var(--td-white);
+
+            &::before {
+                background-color: var(--td-white);
+            }
+        }
+
+        .section-title {
+            color: var(--td-white);
+        }
+
+        .description {
+            color: rgba($white, $alpha: 0.7);
+        }
+    }
+}

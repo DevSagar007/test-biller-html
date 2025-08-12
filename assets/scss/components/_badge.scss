@@ -1,0 +1,42 @@
+@use '../utils' as *;
+
+/*----------------------------------------*/
+/* Badge styles
+/*----------------------------------------*/
+// default badge
+.td-badge {
+	@include inline-flex();
+	align-items: center;
+	justify-content: center;
+	padding: 3px 12px;
+	font-size: 13px;
+	@include border-radius(30px);
+	font-weight: 600;
+	min-width: 65px;
+	text-transform: capitalize;
+
+	&.badge-success {
+		color: var(--td-heading);
+		background: rgba($success, $alpha: 0.4);
+	}
+
+	&.badge-warning {
+		color: var(--td-heading);
+		background: rgba($warning, $alpha: 0.4);
+	}
+
+	&.badge-danger {
+		color: var(--td-heading);
+		background: rgba($danger, $alpha: 0.4);
+	}
+
+	&.badge-green {
+		color: var(--td-heading);
+		background: rgba($green, $alpha: 0.4);
+	}
+
+	&.badge-info {
+		color: var(--td-heading);
+		background: rgba($info, $alpha: 0.4);
+	}
+}

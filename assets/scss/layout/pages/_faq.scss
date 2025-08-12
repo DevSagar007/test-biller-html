@@ -1,0 +1,22 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* Partners Styles
+/*----------------------------------------*/
+.faq-thumb-wrapper {
+    margin-left: 50px;
+}
+
+.faq-thumb {
+    img {
+        width: 100%;
+        border-radius: 8px;
+    }
+}
+
+.faq-contents {
+    margin-right: 50px;
+    @media #{$lg,$xl} {
+        margin-right: 30pxsteps;
+    }
+}

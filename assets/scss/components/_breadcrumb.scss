@@ -1,0 +1,122 @@
+@use "../utils" as *;
+
+/*----------------------------------------*/
+/* Breadcrumb styles
+/*----------------------------------------*/
+.td-breadcrumb-area {
+  padding: 100px 0;
+  position: relative;
+  z-index: 11;
+
+  @media #{$lg} {
+    padding: 80px 0;
+  }
+
+  @media #{xs,sm,$md} {
+    padding: 60px 0;
+  }
+
+  .breadcrumb-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &::after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    background: #0c0d19c7;
+  }
+}
+
+.breadcrumb-contents {
+  .banner-title {
+    color: var(--td-white);
+    margin-bottom: 16px;
+
+    @media #{$xs,$sm} {
+      font-size: 32px;
+    }
+
+    @media #{$xs,$md} {
+      font-size: 36px;
+    }
+  }
+
+  .description {
+    color: rgba($white, $alpha: 0.7);
+  }
+}
+
+.breadcrumb-menu {
+  ul {
+    @include inline-flex();
+    gap: 26px;
+    justify-content: center;
+
+    li {
+      list-style: none;
+      position: relative;
+      line-height: 1;
+
+      &:last-child {
+        span {
+          color: var(--td-white);
+        }
+      }
+
+      &:not(:last-child) {
+        &::before {
+          display: inline-block;
+          content: "\f105";
+          position: absolute;
+          top: 50%;
+          inset-inline-end: -18px;
+          font-size: 14px;
+          font-family: var(--td-ff-fontawesome);
+          color: rgba($white, $alpha: 0.5);
+          transform: translateY(-50%);
+        }
+      }
+
+      &.active {
+        span {
+          color: var(--td-primary);
+        }
+      }
+
+      span {
+        font-size: 15px;
+        text-transform: capitalize;
+        font-weight: 500;
+        color: rgba($white, $alpha: 0.7);
+
+        a {
+          font-weight: 500;
+
+          &:hover {
+            color: var(--td-primary);
+          }
+        }
+      }
+    }
+  }
+}
+
+// Page breadcrumb
+nav.breadcrumb {
+  margin-top: 10px;
+}

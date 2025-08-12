@@ -1,0 +1,30 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* Charts styles
+/*----------------------------------------*/
+
+.default-chart-box {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 25px 10px 10px 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.chart-filter {
+    select {
+        border-radius: 6px;
+        border: 1px solid rgba($heading, $alpha: 0.1);
+        background-color: transparent;
+        color: var(--td-heading);
+        font-weight: 500;
+        cursor: pointer;
+        font-size: 14px;
+
+        &:focus {
+            box-shadow: none;
+        }
+    }
+}

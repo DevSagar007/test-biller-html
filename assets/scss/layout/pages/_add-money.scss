@@ -1,0 +1,85 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* Add money Styles
+/*----------------------------------------*/
+
+.load-gateway-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+
+    .gateway-option {
+        padding: 12px 12px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: var(--td-white);
+        position: relative;
+        overflow: hidden;
+
+        &:hover {
+            border-color: var(--td-primary);
+            box-shadow: 0 4px 15px rgba($primary, $alpha: 0.1);
+        }
+
+        .gateway-methods {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .gateway-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .gateway-icon {
+            font-size: 24px;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ececec;
+            border-radius: 8px;
+
+            img {
+                border-radius: 8px;
+            }
+        }
+
+        .gateway-info {
+            flex: 1;
+        }
+
+        .gateway-name {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .gateway-fee {
+            font-size: 14px;
+            color: rgba($heading, $alpha: 0.6);
+        }
+
+        &.selected {
+            border-color: var(--td-primary);
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        &.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background: #f8f9fa;
+        }
+    }
+}
+
+.moretext {
+    display: none;
+}

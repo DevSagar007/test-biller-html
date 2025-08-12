@@ -1,0 +1,62 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  Styles
+/*----------------------------------------*/
+
+.two-fa-contents-main {
+	.contents {
+		.title {
+			font-size: 20px;
+			margin-bottom: 16px;
+		}
+
+		.description {
+			font-size: 16px;
+			line-height: 1.6;
+			margin-bottom: 16px;
+		}
+	}
+
+	.qr-code {
+		.thumb {
+			max-width: 280px;
+			margin-top: 35px;
+
+			@media #{$xs} {
+				max-width: 236px;
+			}
+
+			img {
+				border: 1px solid rgba($heading, $alpha: 0.2);
+				padding: 15px;
+				@include border-radius(16px);
+			}
+		}
+	}
+
+	.manual-code {
+		.manual-divider {
+			-moz-box-align: center;
+			align-items: center;
+			display: -moz-box;
+			@include flexbox();
+			padding: 35px 0 25px;
+
+			.divider-line {
+				border-top: 1px solid rgba($heading, $alpha: 0.2);
+				-moz-box-flex: 1;
+				flex-grow: 1;
+				height: 0;
+			}
+
+			.or {
+				cursor: default;
+				flex-shrink: 0;
+				font-size: 16px;
+				margin-inline-start: 14px;
+				margin-inline-end: 14px;
+			}
+		}
+	}
+}

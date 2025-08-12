@@ -1,0 +1,60 @@
+@font-face {
+  font-family: "Flaticon";
+  src: url("../fonts/Flaticon.eot");
+  src: url("../fonts/Flaticon.eot?#iefix") format("embedded-opentype"),
+       url("../fonts/Flaticon.woff2") format("woff2"),
+       url("../fonts/Flaticon.woff") format("woff"),
+       url("../fonts/Flaticon.ttf") format("truetype"),
+       url("../fonts/Flaticon.svg#Flaticon") format("svg");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+  @font-face {
+    font-family: "Flaticon";
+    src: url("../fonts/Flaticon.svg#Flaticon") format("svg");
+  }
+}
+
+.fimanager:before {
+      display: inline-block;
+  font-family: "Flaticon";
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-decoration: inherit;
+  text-rendering: optimizeLegibility;
+  text-transform: none;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  font-smoothing: antialiased;
+    display: block;
+}
+
+.flaticon-001-eye:before { content: "\f100"; }
+.flaticon-002-bookmark:before { content: "\f101"; }
+.flaticon-003-trash-bin:before { content: "\f102"; }
+.flaticon-004-dashboard:before { content: "\f103"; }
+.flaticon-005-microphone:before { content: "\f104"; }
+.flaticon-006-notification:before { content: "\f105"; }
+.flaticon-007-download:before { content: "\f106"; }
+.flaticon-008-eye:before { content: "\f107"; }
+.flaticon-009-filter:before { content: "\f108"; }
+.flaticon-010-flag:before { content: "\f109"; }
+.flaticon-011-home:before { content: "\f10a"; }
+.flaticon-012-list:before { content: "\f10b"; }
+.flaticon-013-microphone:before { content: "\f10c"; }
+.flaticon-014-notification:before { content: "\f10d"; }
+.flaticon-015-rotate:before { content: "\f10e"; }
+.flaticon-016-floppy-disk:before { content: "\f10f"; }
+.flaticon-017-screenshot:before { content: "\f110"; }
+.flaticon-018-search:before { content: "\f111"; }
+.flaticon-019-sort-down:before { content: "\f112"; }
+.flaticon-020-trash-bin:before { content: "\f113"; }
+.flaticon-021-upload:before { content: "\f114"; }
+.flaticon-022-user:before { content: "\f115"; }
+.flaticon-023-pencil:before { content: "\f116"; }
+.flaticon-024-zoom-in:before { content: "\f117"; }
+.flaticon-025-zoom-out:before { content: "\f118"; }

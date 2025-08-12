@@ -1,0 +1,121 @@
+@use '../utils' as *;
+
+/*----------------------------------------*/
+/* Basic pagination styles
+/*----------------------------------------*/
+.td-pagination {
+	ul {
+		@include flexbox();
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+
+		li {
+			list-style: none;
+
+			a {
+				width: 36px;
+				height: 36px;
+				@include inline-flex();
+				align-items: center;
+				justify-content: center;
+				position: relative;
+				inset-inline-end: 0;
+				top: 50%;
+				font-weight: 500;
+				font-size: 14px;
+				font-size: 14px;
+				@include border-radius(6px);
+				background: var(--td-white);
+				border: 2px solid #f1f1f1;
+				background: var(--td-white);
+
+				&:hover {
+					background-color: var(--td-primary);
+					color: var(--td-white);
+					border-color: var(--td-primary);
+				}
+
+				i {
+					font-size: 14px;
+					font-size: 14px;
+				}
+			}
+
+			.current {
+				width: 36px;
+				height: 36px;
+				@include inline-flex();
+				align-items: center;
+				justify-content: center;
+				position: relative;
+				inset-inline-end: 0;
+				top: 50%;
+				font-weight: 500;
+				font-size: 14px;
+				font-size: 14px;
+				background-color: var(--td-primary);
+				color: var(--td-white);
+				@include border-radius(6px);
+				border-color: var(--td-primary);
+			}
+		}
+	}
+}
+
+// table pagination
+.td-table-pagination {
+	ul {
+		@include flexbox();
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+
+		li {
+			list-style: none;
+
+			a {
+				width: 36px;
+				height: 36px;
+				@include inline-flex();
+				align-items: center;
+				justify-content: center;
+				position: relative;
+				font-weight: 600;
+				font-size: 14px;
+				@include border-radius(6px);
+				background: var(--td-white);
+				border: 1px solid #e2e8f0;
+
+				&:hover {
+					background-color: var(--td-primary);
+					color: var(--td-white);
+					border-color: var(--td-primary);
+				}
+
+				i {
+					font-size: 12px;
+					display: flex;
+					align-items: center;
+				}
+			}
+
+			.current {
+				width: 36px;
+				height: 36px;
+				@include inline-flex();
+				align-items: center;
+				justify-content: center;
+				position: relative;
+				inset-inline-end: 0;
+				top: 50%;
+				font-size: 14px;
+				font-weight: 500;
+				background-color: var(--td-primary);
+				color: var(--td-white);
+				@include border-radius(6px);
+				border-color: var(--td-primary);
+			}
+		}
+	}
+}

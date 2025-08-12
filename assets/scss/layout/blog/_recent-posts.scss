@@ -1,0 +1,79 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* Recent post styles
+/*----------------------------------------*/
+.rc-post {
+    padding: 12px;
+    gap: 16px;
+    margin-bottom: 16px;
+    border: 1px solid rgba($heading, $alpha: 0.16);
+    @include border-radius(12px);
+
+    @media #{$xxs} {
+        gap: 12px;
+    }
+
+    &:hover {
+        & .rc-post-thumb {
+            img {
+                @include transform(scale(1.1));
+            }
+        }
+    }
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.rc-post-title {
+    font-size: 16px;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    display: box;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    white-space: normal;
+    color: var(--td-heading);
+    font-weight: 700;
+}
+
+.rc-post-thumb {
+    position: relative;
+    z-index: 3;
+    background: #04060a;
+    overflow: hidden;
+    flex: 0 0 auto;
+    @include border-radius(4px);
+
+    & img {
+        width: 116px;
+        height: 80px;
+        object-fit: cover;
+    }
+}
+
+.rc-meta {
+    margin-top: 3px;
+
+    & span {
+        font-size: 14px;
+
+        & svg,
+        & i {
+            margin-inline-end: 6px;
+        }
+
+        & svg {
+            @include transform(translateY(-2px));
+        }
+
+        &:hover {
+            & a {
+                color: var(--td-primary);
+            }
+        }
+    }
+}

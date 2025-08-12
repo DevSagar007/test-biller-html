@@ -1,0 +1,287 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* Banner styles
+/*----------------------------------------*/
+.banner-one {
+    padding-bottom: 100px;
+    position: relative;
+
+    &::after {
+        position: absolute;
+        content: "";
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(180deg, rgba(255, 250, 250, 0.20) 0%, rgba(252, 90, 62, 0.10) 100%);
+        z-index: -1;
+    }
+
+    @media #{$xxl} {
+        padding-top: 30px;
+        padding-bottom: 80px;
+    }
+
+    @media #{$xl} {
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+
+    @media #{$lg} {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    @media #{$md} {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    @media #{$sm} {
+        padding-top: 60px;
+        padding-bottom: 0px;
+    }
+
+    @media #{$xs} {
+        padding-top: 60px;
+        padding-bottom: 0px;
+    }
+
+    @media #{$xxs} {
+        padding-top: 50px;
+        padding-bottom: 0px;
+    }
+
+    .banner-contents {
+        .banner-subtitle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #FC5A3E;
+            margin-bottom: 10px;
+            padding: 5px 16px;
+            background: rgba($primary, $alpha: 0.16);
+            border-radius: 30px;
+
+            img {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        .banner-title {
+            margin-bottom: 16px;
+            font-size: 60px;
+            color: var(--td-heading);
+
+            @media #{$xl} {
+                font-size: 56px;
+            }
+
+            @media #{$lg} {
+                font-size: 44px;
+            }
+
+            @media #{$md} {
+                font-size: 36px;
+            }
+
+            @media #{$sm} {
+                font-size: 34px;
+            }
+
+            @media #{$xs} {
+                font-size: 32px;
+            }
+        }
+
+        .description {
+            font-size: 18px;
+            color: var(--td-text-primary);
+            width: 88%;
+        }
+
+        .text-highlight {
+            color: var(--td-primary);
+        }
+
+        .banner-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 35px;
+        }
+
+    }
+
+    .banner-thumb-wrapper {
+        margin-left: 50px;
+        position: relative;
+        z-index: 2;
+
+        @media #{$xl} {
+            margin-left: 30px;
+        }
+
+        @media #{$lg} {
+            margin-left: 30px;
+        }
+
+        @media #{xs,sm,$md} {
+            margin-left: 0;
+        }
+    }
+
+    .banner-thumb {
+        position: relative;
+        z-index: 1;
+
+        &::before {
+            position: absolute;
+            content: "";
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(252, 90, 62, 0.20) 100%);
+            z-index: -1;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+        }
+    }
+
+    .banner-thumb-shapes {
+        .shape-one {
+            position: absolute;
+            left: -28px;
+            bottom: 264px;
+            z-index: 1;
+        }
+
+        .shape-two {
+            position: absolute;
+            right: 69px;
+            top: 10%;
+        }
+
+        .card-one {
+            border-radius: 16px;
+            background: var(--td-white);
+            box-shadow: 0 4px 20px 0 rgba(110, 110, 110, 0.10);
+            backdrop-filter: blur(8px);
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            padding: 16px 16px;
+            position: absolute;
+            right: -183px;
+            top: 50%;
+            z-index: 1;
+            animation-duration: 2.5s;
+            animation-fill-mode: both;
+            animation-iteration-count: infinite;
+            animation-name: card-bounce;
+
+            @media #{$xs,$sm,$md,$lg,$xl,$xxl,$x3l} {
+                right: -5px;
+            }
+
+            .icon {
+                width: 50px;
+                height: 50px;
+
+                img {
+                    border-radius: 6px;
+                }
+            }
+
+            .title {
+                font-size: 16px;
+                color: #FC5A3E;
+            }
+        }
+
+        .card-two {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 35px;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-radius: 16px;
+            background: var(--td-white);
+            box-shadow: 0 4px 20px 0 rgba(110, 110, 110, 0.10);
+            backdrop-filter: blur(8px);
+            flex-direction: column;
+            padding: 20px 20px;
+            position: absolute;
+            top: 0;
+            left: -64px;
+            z-index: 1;
+            -moz-animation: updown 2.3s ease-in-out 2.3s forwards infinite alternate;
+            -webkit-animation: updown 2.3s ease-in-out 2.3s forwards infinite alternate;
+            animation: updown 2.3s ease-in-out 2.3s forwards infinite alternate;
+
+            @media #{$xs,$sm,$md} {
+                padding: 10px 10px;
+                position: absolute;
+                top: 0;
+                left: -28px;
+            }
+            @media #{$xxs} {
+                display: none;
+            }
+
+            .client-thumbs {
+                display: flex;
+                align-items: center;
+
+                .thumb {
+                    flex: 0 0 auto;
+                    overflow: hidden;
+
+                    &:not(:first-child) {
+                        margin-left: -14px;
+                    }
+
+                    img {
+                        width: 36px;
+                        height: 36px;
+                        border: 1px solid rgba($white, $alpha: 1.0);
+                        border-radius: 50%;
+                    }
+                }
+            }
+
+            .client-text {
+                p {
+                    font-size: 14px;
+                    font-weight: 500;
+
+                    span {
+                        font-size: 24px;
+                        font-weight: 700;
+                        color: var(--td-primary);
+                    }
+                }
+            }
+        }
+    }
+
+    .banner-bg-pattern {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 50%;
+        background-repeat: no-repeat;
+        background-size: cover;
+        z-index: -1;
+    }
+}

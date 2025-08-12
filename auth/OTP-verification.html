@@ -1,0 +1,204 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+   <meta charset="utf-8">
+   <meta http-equiv="x-ua-compatible" content="ie=edge">
+   <title>Sign Up || Biller - Commission-Based Bill Payment Reseller Script
+</title>
+   <meta name="description" content="">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <!-- Place favicon.ico in the root directory -->
+   <link rel="shortcut icon" type="image/x-icon" href="../assets/images/favicon.png">
+   <!-- CSS here -->
+   <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+   <link rel="stylesheet" href="../assets/css/fontawesome-pro.css">
+   <link rel="stylesheet" href="../assets/css/flag-icon.css">
+   <link rel="stylesheet" href="../assets/css/select2.css">
+   <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body>
+
+   <!--[if lte IE 9]>
+   <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+   <![endif]-->
+
+   <!-- auth body-overlay -->
+   <div class="auth-overlay-bg"></div>
+
+   <!-- Pre loader start -->
+   <div class="preloader">
+      <div class="spinner"></div>
+   </div>
+   <!-- Pre loader start -->
+
+   <!-- Body main wrapper start -->
+   <main>
+
+      <!-- Authentication section start -->
+      <section class="td-authentication-section">
+         <div class="auth-right-main">
+            <div class="auth-left">
+            <div class="auth-main-contents">
+               <div class="auth-top">
+                  <div class="auth-logo">
+                     <a href="../index.html">
+                        <img src="../assets/images/logo/logo.svg" alt="Auth Logo">
+                     </a>
+                  </div>
+                  <div class="language-box language-nav">
+                     <div class="translate_wrapper">
+                           <div class="current_lang">
+                              <div class="lang">
+                                 <span class="lang-icon"><i class="fa-solid fa-globe"></i></span>
+                                 <span class="lang-txt">English</span>
+                                 <span class="arrow"><i class="fa-regular fa-angle-down"></i></span>
+                              </div>
+                           </div>
+                        <div class="more_lang">
+                        <div class="lang selected" data-value="English (US)"><span class="lang-txt">English</span></div>
+                        <div class="lang" data-value="Deutsch"><span class="lang-txt">Deutsch</span></div>
+                        <div class="lang" data-value="Español"><span class="lang-txt">Español</span></div>
+                        <div class="lang" data-value="Français"><span class="lang-txt">Français</span></div>
+                        </div>
+                     </div>                      
+                  </div>
+               </div>
+               <div class="inner">
+               <div class="auth-from-box">
+                  <div class="auth-from-contents">
+                     <h3>OTP Verification</h3>
+                     <p class="description">Enter the 6-digit code sent to your email address.</p>
+                  </div>
+                  <form id="otp-form" action="#">
+                     <div class="td-form-group">
+                        <div class="otp-verification">
+                           <input type="text" maxlength="1" class="control-form" autofocus>
+                           <input type="text" maxlength="1" class="control-form">
+                           <input type="text" maxlength="1" class="control-form">
+                           <input type="text" maxlength="1" class="control-form">
+                           <input type="text" maxlength="1" class="control-form">
+                           <input type="text" maxlength="1" class="control-form">
+                        </div>
+                     </div>
+                     <div class="auth-from-btn-wrap mt-30">
+                        <button class="td-btn btn-clip grd-fill-btn-primary w-100 radius-30" type="submit">Verify</button>
+                     </div>
+                  </form>
+               </div>
+               </div>
+            </div>
+            </div>
+            <div class="auth-right">
+               <div class="banner-thumb" data-background="../assets/images/auth/auth-sign-in.jpg"></div>
+            </div>
+         </div>
+      </section>
+      <!-- Authentication section end -->
+
+   </main>
+   <!-- Body main wrapper end -->
+
+   <!-- JS here -->
+   <script src="../assets/js/jquery-3.7.1.min.js"></script>
+   <script src="../assets/js/bootstrap.bundle.min.js"></script>
+   <script src="../assets/js/select2.js"></script>
+   <script src="../assets/js/main.js"></script>
+   <script>
+      (function ($) {
+         'use strict';
+
+         const form = document.getElementById('otp-form');
+         const inputs = form.querySelectorAll('.otp-verification input');
+         const verifyButton = form.querySelector('button[type="submit"]');
+
+         const KEY_CODES = {
+            BACKSPACE: 8,
+            ARROW_LEFT: 37,
+            ARROW_RIGHT: 39
+         };
+
+         function handleInput(event) {
+            const input = event.target;
+            const nextInput = input.nextElementSibling;
+            if (nextInput && input.value) {
+               nextInput.focus();
+               if (nextInput.value) {
+                  nextInput.select();
+               }
+            }
+         }
+
+         function handlePaste(event) {
+            event.preventDefault();
+            const pasteData = event.clipboardData.getData('text').slice(0, inputs.length);
+            inputs.forEach((input, index) => {
+               input.value = pasteData[index] || '';
+            });
+         }
+
+         function handleBackspace(event) {
+            const input = event.target;
+            if (!input.value) {
+               const previousInput = input.previousElementSibling;
+               if (previousInput) {
+                  previousInput.focus();
+               }
+            }
+         }
+
+         function handleArrowNavigation(event, keyCode) {
+            const input = event.target;
+            if (keyCode === KEY_CODES.ARROW_LEFT) {
+               const previousInput = input.previousElementSibling;
+               if (previousInput) {
+                  previousInput.focus();
+               }
+            } else if (keyCode === KEY_CODES.ARROW_RIGHT) {
+               const nextInput = input.nextElementSibling;
+               if (nextInput) {
+                  nextInput.focus();
+               }
+            }
+         }
+
+         function setupInputEventListeners(input) {
+            input.addEventListener('focus', event => {
+               setTimeout(() => event.target.select(), 0);
+            });
+
+            input.addEventListener('input', handleInput);
+            input.addEventListener('keydown', event => {
+               if (event.keyCode === KEY_CODES.BACKSPACE) {
+                  handleBackspace(event);
+               } else if (event.keyCode === KEY_CODES.ARROW_LEFT || event.keyCode === KEY_CODES.ARROW_RIGHT) {
+                  handleArrowNavigation(event, event.keyCode);
+               }
+            });
+         }
+
+         function setupFormEventListeners() {
+            form.addEventListener('submit', event => {
+               event.preventDefault(); // Prevent form submission for demo purposes
+               const otpValue = Array.from(inputs).map(input => input.value).join('');
+               console.log('OTP Value:', otpValue);
+            });
+
+            inputs[0].addEventListener('paste', handlePaste);
+         }
+
+         // Initialize the event listeners
+         function initialize() {
+            inputs.forEach(setupInputEventListeners);
+            setupFormEventListeners();
+         }
+
+         // Run the initialization
+         $(document).ready(initialize);
+
+      })(jQuery);
+   </script>
+</body>
+
+</html>

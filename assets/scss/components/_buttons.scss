@@ -1,0 +1,384 @@
+@use "../utils" as *;
+
+/*----------------------------------------*/
+/* Buttons styles
+/*----------------------------------------*/
+.btn-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px 16px;
+    flex-wrap: wrap;
+}
+
+.td-btn {
+    padding: 0 30px;
+    background: var(--td-primary);
+    position: relative;
+    z-index: 1;
+    transition: all 0.4s ease-in-out;
+    @include border-radius(8px);
+    @include inline-flex();
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    color: var(--td-white);
+    font-size: 14px;
+    font-weight: 600;
+    gap: 8px;
+
+    @media #{$xxs} {
+        padding: 0 26px;
+    }
+
+    // btn with icon
+    .btn-icon {
+        display: flex;
+        align-items: center;
+
+        i {
+            transition: .3s;
+        }
+    }
+
+    &:focus {
+        color: var(--td-white);
+    }
+
+    &:hover {
+        background-color: var(--td-secondary);
+        color: var(--td-white);
+        transform: translate3d(0, -2px, 0);
+    }
+
+    &.btn-secondary-opacity {
+        border-radius: 4px;
+        background: #E6EAEB;
+        color: #002F34;
+    }
+
+    &.btn-secondary {
+        &:hover {
+            background-color: var(--td-primary);
+            color: var(--td-secondary);
+        }
+    }
+
+    // hover-icon-slide
+    &.hover-icon-slide {
+        background-color: rgba($primary, $alpha: 0.2);
+        color: var(--td-heading);
+        padding-left: 50px !important;
+        border-radius: 30px;
+
+        .btn-icon {
+            height: 36px;
+            width: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--td-primary);
+            border-radius: 30px;
+            position: absolute;
+            left: 6px;
+            @include td-transition();
+        }
+
+        &:hover {
+            transform: translate3d(0, 0px, 0);
+
+            .btn-icon {
+                width: calc(100% - 12px);
+            }
+        }
+    }
+
+    // outline btn
+    &.btn-primary-outline {
+        border: 2px solid rgba($primary, $alpha: 1);
+        background-color: transparent;
+        color: var(--td-primary);
+
+        &:hover {
+            background-color: var(--td-primary);
+            color: var(--td-white);
+            border-color: var(--td-primary);
+        }
+    }
+
+    &.btn-black-outline {
+        border: 2px solid var(--td-heading);
+        background-color: transparent;
+        color: var(--td-heading);
+
+        &:hover {
+            background-color: var(--td-heading);
+            color: var(--td-white);
+            border-color: var(--td-heading);
+        }
+    }
+
+
+    &.outline-white-btn {
+        background: var(--td-white);
+        border: 1px solid #DBDBDB;
+        color: var(--td-heading);
+        gap: 8px;
+
+        span {
+            svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        &:hover {
+            background-color: var(--td-heading);
+            border-color: var(--td-heading);
+            color: var(--td-white);
+        }
+    }
+
+    &.outline-danger-btn {
+        border: 1px solid var(--td-danger);
+        background-color: transparent;
+        color: var(--td-danger);
+    }
+
+    &.outline-black-btn {
+        border: 1px solid rgba($heading, $alpha: 0.6);
+        color: rgba($heading, $alpha: 0.6);
+        background-color: transparent;
+    }
+
+    &.outline-success-btn {
+        border: 1px solid rgba($success, $alpha: 0.6);
+        color: rgba($success, $alpha: 0.6);
+        background-color: transparent;
+    }
+
+    // Default btns
+    &.btn-primary {
+        background: var(--td-primary-alt);
+        color: var(--td-white);
+
+        span {
+            svg * {
+                width: 16px;
+                height: 16px;
+                stroke: var(--td-white);
+            }
+        }
+
+        &:hover {
+            background: var(--td-primary);
+        }
+    }
+
+    &.danger-btn {
+        background: var(--td-danger);
+        color: var(--td-white);
+
+        span {
+            svg * {
+                stroke: var(--td-white);
+            }
+        }
+    }
+
+    &.btn-white {
+        background-color: var(--td-white);
+        color: var(--td-heading);
+
+        &:hover {
+            background-color: var(--td-primary);
+            color: var(--td-white);
+        }
+    }
+
+    &.btn-gray {
+        background: #ddd;
+        @include border-radius(8px);
+        color: var(--td-heading);
+    }
+
+    &.success-btn {
+        background: var(--td-success);
+    }
+
+    &.btn-dark {
+        background: #010c1a;
+        border: 1px solid rgba($white, $alpha: 0.16);
+        color: var(--td-white);
+    }
+
+    // Has underline
+    &.has-underline {
+        background-color: transparent;
+        height: auto;
+        padding: 0;
+
+        .btn-text {
+            color: var(--td-heading);
+
+            &::after {
+                position: absolute;
+                content: "";
+                inset-inline-start: auto;
+                bottom: -2px;
+                background: currentColor;
+                width: 0;
+                height: 2px;
+                transition: 0.3s;
+                inset-inline-end: 0;
+            }
+        }
+
+        .btn-icon {
+            width: 22px;
+            height: 22px;
+            background-color: var(--td-primary);
+            @include inline-flex();
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+
+            svg * {
+                stroke: var(--td-white);
+            }
+        }
+
+        &:hover {
+            .btn-text {
+                &::after {
+                    width: 100%;
+                    inset-inline-start: 0;
+                    inset-inline-end: auto;
+                }
+            }
+        }
+    }
+
+    // Size Variation
+    &.btn-xs {
+        padding: 0 16px;
+        height: 30px;
+        font-size: 14px;
+        gap: 4px;
+
+        .inner-btn {
+            font-size: 14px;
+            padding: 0 20px;
+        }
+
+        .btn-icon {
+            i {
+                width: 14px;
+                height: 14px;
+            }
+        }
+
+    }
+
+    &.btn-h-36 {
+        height: 36px;
+        padding: 0 15px;
+        font-weight: 800;
+        font-size: 14px;
+        gap: 4px;
+
+        .inner-btn {
+            font-size: 14px;
+            padding: 0 15px;
+        }
+    }
+
+    &.btn-h-40 {
+        height: 40px;
+        padding: 0 20px;
+        font-weight: 500;
+        font-size: 14px;
+        gap: 4px;
+
+        .inner-btn {
+            font-size: 14px;
+            padding: 0 20px;
+        }
+    }
+
+    &.btn-sm {
+        height: 44px;
+        gap: 6px;
+        font-size: 14px;
+        padding: 0 24px;
+
+        .inner-btn {
+            font-size: 14px;
+        }
+
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+    }
+
+    &.btn-md {
+        height: 50px;
+    }
+
+    &.btn-lg {
+        height: 70px;
+        font-size: 18px;
+    }
+
+    &.btn-xl {
+        font-size: 20px;
+        height: 75px;
+    }
+
+    &.btn-xxl {
+        font-size: 20px;
+        height: 100px;
+    }
+}
+
+// underline btn
+.td-underline-btn {
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    &.btn-sm {
+        font-size: 16px;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        height: 1px;
+        transition: .3s;
+        inset-inline-start: auto;
+        bottom: -1px;
+        background: var(--td-primary);
+        width: 0;
+        inset-inline-end: 0;
+    }
+
+    &:hover {
+        color: var(--td-primary);
+
+        &::after {
+            width: 100%;
+            inset-inline-start: 0;
+            inset-inline-end: auto;
+        }
+    }
+}
+
+.td-form-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}

@@ -1,0 +1,118 @@
+@use '../utils/' as *;
+
+/*----------------------------------------*/
+/*  Modals styles
+/*----------------------------------------*/
+
+.default-model {
+    background-color: rgba($black, $alpha: 0.6);
+
+    .modal-dialog {
+        min-width: 680px;
+
+        .modal-header {
+            padding: rem(20) rem(30) rem(20);
+        }
+
+        .modal-body {
+            padding: rem(30) rem(30) rem(25);
+        }
+    }
+}
+
+.modal-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-size: 24px;
+    line-height: 1;
+    transition: all 0.3s ease;
+
+    &.is-warning {
+        background: rgba($danger, $alpha: 0.2);
+        color: var(--td-danger);
+    }
+}
+
+.attention-status-modal {
+    padding: 30px 30px;
+
+    @media #{$xs} {
+        padding: 16px 16px;
+    }
+
+    @media #{$xxs} {
+        padding: 10px;
+    }
+
+    .modal-title {
+        h3 {
+            font-size: 28px;
+        }
+    }
+}
+
+.modal-list {
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+
+    ul {
+        li {
+            list-style: none;
+            padding: 15px 20px 15px;
+
+
+            &:not(:last-child) {
+                border-bottom: 1px solid #e2e8f0;
+
+            }
+
+            .text {
+                font-size: 16px;
+                font-weight: 500;
+            }
+        }
+    }
+}
+
+.modal-btn-close {
+    font-size: 20px;
+}
+
+.profile-delete-modal {
+    .icon {
+        width: 65px;
+        height: 65px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 18px;
+        color: var(--td-white);
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        box-shadow: 0 15px 35px rgba(239, 68, 68, 0.3);
+    }
+
+    .contents {
+        .title {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            @media #{$xxs} {
+                font-size: 20px;
+            }
+        }
+
+        .description {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+    }
+}

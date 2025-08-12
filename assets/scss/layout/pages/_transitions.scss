@@ -1,0 +1,24 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* Stats Styles
+/*----------------------------------------*/
+
+.transition-table-area {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    @media #{$xs} {
+        padding: 16px 16px;
+    }
+}
+
+.transactions-history-area {
+    background: hsla(0, 0%, 100%, .95);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+}

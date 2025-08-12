@@ -1,0 +1,21 @@
+@use "../utils" as *;
+
+/*----------------------------------------*/
+/* Background Css
+/*----------------------------------------*/
+
+.white-bg {
+  background-color: var(--td-white);
+}
+
+.black-bg {
+  background-color: var(--td-black);
+}
+
+.primary-bg {
+  background-color: var(--td-primary);
+}
+
+.gray-bg {
+  background-color: #F5F5F5;
+}

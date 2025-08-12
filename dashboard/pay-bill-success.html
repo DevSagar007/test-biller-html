@@ -1,0 +1,510 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+   <meta charset="utf-8">
+   <meta http-equiv="x-ua-compatible" content="ie=edge">
+   <title>Pay Bill Success || Biller - Commission-Based Bill Payment Reseller Script
+   </title>
+   <meta name="description" content="">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <!-- Place favicon.ico in the root directory -->
+   <link rel="shortcut icon" type="image/x-icon" href="../assets/images/favicon.png">
+   <!-- CSS here -->
+   <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+   <link rel="stylesheet" href="../assets/css/fontawesome-pro.css">
+   <link rel='stylesheet'
+      href='https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-straight/css/uicons-regular-straight.css'>
+   <link rel='stylesheet'
+      href='https://cdn-uicons.flaticon.com/3.0.0/uicons-bold-straight/css/uicons-bold-straight.css'>
+   <link rel='stylesheet'
+      href='https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+   <link rel="stylesheet" href="../assets/css/flaticon.css">
+   <link rel="stylesheet" href="../assets/css/flag-icon.css">
+   <link rel="stylesheet" href="../assets/css/select2.css">
+   <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body class="user-dashboard">
+
+   <!--[if lte IE 9]>
+   <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+   <![endif]-->
+
+   <!-- Pre loader start -->
+   <div class="preloader">
+      <div class="spinner"></div>
+   </div>
+   <!-- Pre loader start -->
+
+   <!-- Page wrapper start-->
+   <div class="page-wrapper compact-wrapper">
+
+      <!-- Page header start-->
+      <div class="app-page-header">
+         <div class="app-dashboard-header">
+            <div class="left-contents d-flex align-content-center gap-3">
+               <button type="button" class="toggle-sidebar d-xl-none">
+                  <span class="bar-icon">
+                     <i class="fa-solid fa-chevron-left"></i>
+                  </span>
+               </button>
+               <div class="user-welcome-info d-none d-md-block">
+                  <h3 class="welcome-text">Good Morning, <span>Reseller!</span></h3>
+               </div>
+            </div>
+            <div class="right-contents">
+               <div class="header-right">
+                  <div class="header-quick-actions">
+                     <!-- Lang switcher -->
+                     <div class="lang-switcher">
+                        <div class="language-dropdown">
+                           <div class="language-box language-nav">
+                              <div class="translate_wrapper">
+                                 <div class="current_lang">
+                                    <div class="lang">
+                                       <span class="lang-icon"><i class="fa-solid fa-globe"></i></span>
+                                       <span class="lang-txt">English</span>
+                                       <span class="arrow"><i class="fa-regular fa-angle-down"></i></span>
+                                    </div>
+                                 </div>
+                                 <div class="more_lang">
+                                    <div class="lang selected" data-value="English (US)"><span
+                                          class="lang-txt">English</span></div>
+                                    <div class="lang" data-value="Deutsch"><span class="lang-txt">Deutsch</span></div>
+                                    <div class="lang" data-value="Español"><span class="lang-txt">Español</span></div>
+                                    <div class="lang" data-value="Français"><span class="lang-txt">Français</span></div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+
+                     <!-- Notification dropdown -->
+                     <div class="notification-panel-box">
+                        <div class="quick-action-item">
+                           <button type="button" class="action-icon notification-btn active">
+                              <i class="fi fi-bs-bell"></i>
+                           </button>
+                        </div>
+
+                        <!-- Notification content here -->
+                        <div class="notification-panel">
+                           <div class="inner">
+                              <div class="heading-top">
+                                 <h4 class="title">Notifications</h4>
+                                 <button type="button" class="notification-btn-close notifications-dropdown-close">
+                                    <i class="fi fi-bs-cross"></i>
+                                 </button>
+                              </div>
+                              <div class="notifications-middle">
+                                 <div class="notifications-lists">
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification is-unread">
+                                          <div class="icon">
+                                             <i class="far fa-check-circle"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">Payment Successful</h5>
+                                             <p class="message">Your recent utility bill has been successfully processed
+                                             </p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                             <i class="far fa-times-circle"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">Payment Failed</h5>
+                                             <p class="message">We couldn’t process your bill payment. Please try again
+                                                or contact support</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                             <i class="far fa-clock"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">Pending Approval</h5>
+                                             <p class="message">our fund request is pending admin approval. We’ll notify
+                                                you once it’s reviewed</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                             <i class="far fa-envelope"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">New Support Reply</h5>
+                                             <p class="message">You have received a new reply from support. Click here
+                                                to view the message.</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                             <i class="far fa-bell"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">System Maintenance</h5>
+                                             <p class="message">We’ll be undergoing scheduled maintenance on Sunday from
+                                                2 AM to 5 AM.</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                             <i class="far fa-user-circle"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">Fund Added</h5>
+                                             <p class="message">Your wallet has been credited with ৳2,000 via bKash</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                             <i class="far fa-credit-card"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">2FA Enabled</h5>
+                                             <p class="message">You have successfully enabled Two-Factor Authentication
+                                                for extra security.</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                 </div>
+                              </div>
+                              <div class="notifications-bottom">
+                                 <div class="notifications-buttons">
+                                    <button class="td-btn btn-h-36">View All Notifications</button>
+                                    <button class="td-btn btn-black-outline btn-h-36">Mark All as Read</button>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+
+                     <!-- User Profile -->
+                     <div class="user-profile-drop">
+                        <div class="profile-info">
+                           <div class="profile-img">
+                              <img src="../assets/images/avatar/avatar-01.png" alt="user">
+                           </div>
+                           <div class="profile-text">
+                              <h6 class="name">David Warner</h6>
+                              <span class="email">@davidwarner</span>
+                           </div>
+                        </div>
+                        <div class="dropdown-menu">
+                           <div class="profie-info-wrapper">
+                              <div class="profile-drop-info">
+                                 <div class="profile-img">
+                                    <img src="../assets/images/avatar/avatar-01.png" alt="user">
+                                 </div>
+                                 <div class="profile-text">
+                                    <h6 class="name">David Warner</h6>
+                                    <span class="email">@davidwarner</span>
+                                 </div>
+                              </div>
+                              <div class="profile-info-list">
+                                 <a class="profile-info-item" href="user-change-password.html">
+                                    <span class="icon">
+                                       <i class="fi fi-bs-key"></i>
+                                    </span>
+                                    <span class="text">Change Password</span>
+                                 </a>
+                                 <a class="profile-info-item" href="user-settings.html">
+                                    <span class="icon">
+                                       <i class="fi fi-rr-settings"></i>
+                                    </span>
+                                    <span class="text">Settings</span>
+                                 </a>
+                                 <a class="profile-info-item" href="profile-2FA.html">
+                                    <span class="icon">
+                                       <i class="fi fi-rs-shield-check"></i>
+                                    </span>
+                                    <span class="text">2FA Security</span>
+                                 </a>
+                                 <a class="profile-info-item has-logout" href="../auth/sign-in.html">
+                                    <span class="icon">
+                                       <i class="fi fi-rs-sign-out-alt"></i>
+                                    </span>
+                                    <span class="text">Log Out</span>
+                                 </a>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <!-- Page header end -->
+
+      <!-- Page body start-->
+      <div class="app-page-body-wrapper">
+
+         <!-- Page sidebar start-->
+         <div class="app-sidebar-wrapper">
+            <!-- app sidebar -->
+            <div class="app-sidebar" id="sidebar">
+               <div class="main-sidebar-header">
+                  <a href="user-dashboard.html" class="sidebar-logo">
+                     <img class="main-logo" src="../assets/images/logo/logo.svg" alt="logo">
+                  </a>
+                  <button class="toggle-sidebar d-xl-none">
+                     <span class="bar-icon is-sidebar">
+                        <i class="fi fi-bs-angle-right"></i>
+                     </span>
+                  </button>
+               </div>
+               <div class="main-sidebar" id="simple-bar">
+                  <nav class="main-menu-container nav nav-pills flex-column sub-open">
+                     <ul class="main-menu">
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="user-dashboard.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-apps"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Dashboard</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="withdraw-money.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-wallet"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Withdraw Money</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                          <a href="load-money.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-money"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Load Money</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="withdraw-money.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-search"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Fund Request</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide active">
+                           <a href="pay-bill.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-receipt"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Pay Bill</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="transactions.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-arrows-repeat"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Transactions</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="saved-billers.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-bookmark"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Saved Billers</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="referral-program.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-user-add"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Referral Program</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="support-tickets.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-life-ring"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Support Tickets</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="user-settings.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-settings"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Settings</span>
+                           </a>
+                        </li>
+                        <!-- has need multiLevel menu default none -->
+                        <li class="sidebar-menu-category d-none"><span class="category-name">MultiLevel</span></li>
+                        <li class="slide has-sub d-none">
+                           <a href="javascript:void(0);" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-br-angle-right"></i>
+                              </div>
+                              <span class="sidebar-menu-label">MultiLevel Menu</span>
+                              <i class="fa-regular fa-angle-down side-menu-angle"></i>
+                           </a>
+                           <ul class="sidebar-menu child1">
+                              <li class="slide">
+                                 <a href="javascript:void(0);" class="sidebar-menu-item">Level-1.0</a>
+                              </li>
+                              <li class="slide has-sub">
+                                 <a href="javascript:void(0);" class="sidebar-menu-item">Level-2.0
+                                    <i class="fa-regular fa-angle-down side-menu-angle"></i></a>
+                                 <ul class="sidebar-menu child2">
+                                    <li class="slide">
+                                       <a href="javascript:void(0);" class="sidebar-menu-item">Level-2.1</a>
+                                    </li>
+                                    <li class="slide has-sub">
+                                       <a href="javascript:void(0);" class="sidebar-menu-item">Level-2.2
+                                          <i class="fa-regular fa-angle-down side-menu-angle"></i></a>
+                                       <ul class="sidebar-menu child3">
+                                          <li class="slide">
+                                             <a href="javascript:void(0);" class="sidebar-menu-item">Level-3.0</a>
+                                          </li>
+                                          <li class="slide">
+                                             <a href="leaves-employee.html" class="sidebar-menu-item">Level-3.0</a>
+                                          </li>
+                                       </ul>
+                                    </li>
+                                 </ul>
+                              </li>
+                           </ul>
+                        </li>
+                     </ul>
+                  </nav>
+               </div>
+            </div>
+         </div>
+         <!-- Page sidebar end-->
+
+         <!-- App page body contents start -->
+         <div class="app-page-body">
+            <div class="row gy-20">
+               <div class="col-xl-12">
+                  <div class="payment-status-area">
+                     <div class="row justify-content-center">
+                        <div class="col-xxl-6">
+                           <div class="status-result-wrapper">
+                              <div class="status-icon">
+                                 <i class="fa-solid fa-check"></i>
+                              </div>
+
+                              <h1 class="success-title">Payment Successful!</h1>
+                              <p class="status-message">Your bill payment has been processed successfully. The payment
+                                 will be reflected in
+                                 your
+                                 account within 5-10 minutes.</p>
+
+                              <div class="commission-badge">
+                                 <div>Commission Earned</div>
+                                 <div class="amount">$15.00</div>
+                              </div>
+
+                              <div class="transaction-details">
+                                 <h3> Transaction Details</h3>
+                                 <div class="detail-row">
+                                    <span class="detail-label">Transaction ID</span>
+                                    <span class="transaction-id">TXN240731001234</span>
+                                 </div>
+                                 <div class="detail-row">
+                                    <span class="detail-label">Operator</span>
+                                    <span class="detail-value">Vodaphone</span>
+                                 </div>
+                                 <div class="detail-row">
+                                    <span class="detail-label">Account Number</span>
+                                    <span class="detail-value">01712345678</span>
+                                 </div>
+                                 <div class="detail-row">
+                                    <span class="detail-label">Bill Amount</span>
+                                    <span class="detail-value">$500.00</span>
+                                 </div>
+                                 <div class="detail-row">
+                                    <span class="detail-label">Service Charge</span>
+                                    <span class="detail-value">$5.00</span>
+                                 </div>
+                                 <div class="detail-row">
+                                    <span class="detail-label">Payment Method</span>
+                                    <span class="detail-value">Wallet Balance</span>
+                                 </div>
+                                 <div class="detail-row">
+                                    <span class="detail-label">Date & Time</span>
+                                    <span class="detail-value">July 31, 2024 - 2:45 PM</span>
+                                 </div>
+                                 <div class="detail-row">
+                                    <span class="detail-label">Total Paid</span>
+                                    <span class="detail-value">$505.00</span>
+                                 </div>
+                              </div>
+
+                              <div class="receipt-actions">
+                                 <button class="receipt-btn">Download Receipt</button>
+                                 <button class="receipt-btn">Print Receipt</button>
+                                 <button class="receipt-btn">Share Receipt</button>
+                              </div>
+
+                              <div class="action-buttons">
+                                 <a href="user-dashboard.html" class="td-btn btn-sm primary-btn">Back to Dashboard</a>
+                                 <a href="pay-bill.html" class="td-btn btn-sm success-btn"> Make Another Payment</a>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <!-- App page body contents end -->
+      </div>
+      <!-- Page body end-->
+
+   </div>
+   <!-- Page wrapper end-->
+
+   <!-- JS here -->
+   <script src="../assets/js/jquery-3.7.1.min.js"></script>
+   <script src="../assets/js/bootstrap.bundle.min.js"></script>
+   <script src="../assets/js/popper.min.js"></script>
+   <script src="../assets/js/apexcharts.min.js"></script>
+   <script src="../assets/js/dashboard-script.js"></script>
+   <script src="../assets/js/sidebar-menu.js"></script>
+   <script src="../assets/js/select2.js"></script>
+   <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

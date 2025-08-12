@@ -1,0 +1,1265 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+   <meta charset="utf-8">
+   <meta http-equiv="x-ua-compatible" content="ie=edge">
+   <title>User Dashboard || Biller - Commission-Based Bill Payment Reseller Script
+   </title>
+   <meta name="description" content="">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <!-- Place favicon.ico in the root directory -->
+   <link rel="shortcut icon" type="image/x-icon" href="../assets/images/favicon.png">
+   <!-- CSS here -->
+   <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+   <link rel="stylesheet" href="../assets/css/fontawesome-pro.css">
+   <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-straight/css/uicons-regular-straight.css'>
+   <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-bold-straight/css/uicons-bold-straight.css'>
+   <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+   <link rel="stylesheet" href="../assets/css/flaticon.css">
+   <link rel="stylesheet" href="../assets/css/flag-icon.css">
+   <link rel="stylesheet" href="../assets/css/select2.css">
+   <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body class="user-dashboard">
+
+   <!--[if lte IE 9]>
+   <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+   <![endif]-->
+
+   <!-- Pre loader start -->
+   <div class="preloader">
+      <div class="spinner"></div>
+   </div>
+   <!-- Pre loader start -->
+
+   <!-- Single alert-box -->
+   <div class="alert-show-status d-none">
+      <div class="td-alert-box has-success">
+         <div class="alert-content">
+            <span class="alert-icon">
+               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="12" fill="#1FC54D" />
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                     d="M19.2635 6.55001C19.7257 7.01219 19.7257 7.76155 19.2635 8.22373L10.5845 16.9027C10.1223 17.3649 9.37297 17.3649 8.91078 16.9027L4.96578 12.9577C4.50359 12.4955 4.50359 11.7462 4.96578 11.284C5.42797 10.8218 6.17732 10.8218 6.6395 11.284L9.74764 14.3922L17.5898 6.55001C18.052 6.08782 18.8013 6.08782 19.2635 6.55001Z"
+                     fill="white" />
+               </svg>
+            </span>
+            <div class="contents">
+               <p class="alert-message">Success! Your download is completed!</p>
+            </div>
+         </div>
+         <button class="close-btn">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+               <path d="M2.5 9.5L6 6M6 6L9.5 2.5M6 6L2.5 2.5M6 6L9.5 9.5" stroke="#FB405A" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+         </button>
+      </div>
+   </div>
+
+   <!-- Page wrapper start-->
+   <div class="page-wrapper compact-wrapper">
+
+      <!-- Page header start-->
+      <div class="app-page-header">
+         <div class="app-dashboard-header">
+            <div class="left-contents d-flex align-content-center gap-3">
+               <button type="button" class="toggle-sidebar d-xl-none">
+                  <span class="bar-icon">
+                     <i class="fa-solid fa-chevron-left"></i>
+                  </span>
+               </button>
+               <div class="user-welcome-info d-none d-md-block">
+                  <h3 class="welcome-text">Good Morning, <span>Reseller!</span></h3>
+               </div>
+            </div>
+            <div class="right-contents">
+               <div class="header-right">
+                  <div class="header-quick-actions">
+                     <!-- Lang switcher -->
+                     <div class="lang-switcher">
+                        <div class="language-dropdown">
+                           <div class="language-box language-nav">
+                              <div class="translate_wrapper">
+                                    <div class="current_lang">
+                                       <div class="lang">
+                                          <span class="lang-icon"><i class="fa-solid fa-globe"></i></span>
+                                          <span class="lang-txt">English</span>
+                                          <span class="arrow"><i class="fa-regular fa-angle-down"></i></span>
+                                       </div>
+                                    </div>
+                                 <div class="more_lang">
+                                 <div class="lang selected" data-value="English (US)"><span class="lang-txt">English</span></div>
+                                 <div class="lang" data-value="Deutsch"><span class="lang-txt">Deutsch</span></div>
+                                 <div class="lang" data-value="Español"><span class="lang-txt">Español</span></div>
+                                 <div class="lang" data-value="Français"><span class="lang-txt">Français</span></div>
+                                 </div>
+                              </div>                      
+                           </div>
+                        </div>
+                     </div>
+                     
+                     <!-- Notification dropdown -->
+                     <div class="notification-panel-box">
+                        <div class="quick-action-item">
+                           <button type="button" class="action-icon notification-btn active">
+                             <i class="fi fi-bs-bell"></i>    
+                           </button>
+                           <span class="notification-count">1</span>
+                        </div>
+
+                        <!-- Notification content here -->
+                        <div class="notification-panel">
+                           <div class="inner">
+                              <div class="heading-top">
+                                 <h4 class="title">Notifications</h4>
+                                 <button type="button" class="notification-btn-close notifications-dropdown-close">
+                                    <i class="fi fi-bs-cross"></i>
+                                 </button>
+                              </div>
+                              <div class="notifications-middle">
+                                 <div class="notifications-lists">
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification is-unread">
+                                          <div class="icon">
+                                          <i class="far fa-check-circle"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">Payment Successful</h5>
+                                             <p class="message">Your recent utility bill has been successfully processed</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                             <i class="far fa-times-circle"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">Payment Failed</h5>
+                                             <p class="message">We couldn’t process your bill payment. Please try again or contact support</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                              <i class="far fa-clock"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">Pending Approval</h5>
+                                             <p class="message">our fund request is pending admin approval. We’ll notify you once it’s reviewed</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                             <i class="far fa-envelope"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">New Support Reply</h5>
+                                             <p class="message">You have received a new reply from support. Click here to view the message.</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                              <i class="far fa-bell"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">System Maintenance</h5>
+                                             <p class="message">We’ll be undergoing scheduled maintenance on Sunday from 2 AM to 5 AM.</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                             <i class="far fa-user-circle"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">Fund Added</h5>
+                                             <p class="message">Your wallet has been credited with ৳2,000 via bKash</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                    <a class="notification-item" href="notification.html">
+                                       <div class="single-notification">
+                                          <div class="icon">
+                                             <i class="far fa-credit-card"></i>
+                                          </div>
+                                          <div class="contents">
+                                             <h5 class="title">2FA Enabled</h5>
+                                             <p class="message">You have successfully enabled Two-Factor Authentication for extra security.</p>
+                                             <small class="time">2 hours ago</small>
+                                          </div>
+                                       </div>
+                                    </a>
+                                 </div>
+                              </div>
+                              <div class="notifications-bottom">
+                                 <div class="notifications-buttons">
+                                    <button class="td-btn btn-h-36">View All Notifications</button>
+                                    <button class="td-btn btn-black-outline btn-h-36">Mark All as Read</button>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+
+                     <!-- User Profile -->
+                     <div class="user-profile-drop">
+                        <div class="profile-info">
+                           <div class="profile-img">
+                              <img src="../assets/images/avatar/avatar-01.png" alt="user">
+                           </div>
+                           <div class="profile-text">
+                              <h6 class="name">David Warner</h6>
+                              <span class="email">@davidwarner</span>
+                           </div>
+                        </div>
+                        <div class="dropdown-menu">
+                           <div class="profie-info-wrapper">
+                              <div class="profile-drop-info">
+                                 <div class="profile-img">
+                                    <img src="../assets/images/avatar/avatar-01.png" alt="user">
+                                 </div>
+                                 <div class="profile-text">
+                                    <h6 class="name">David Warner</h6>
+                                    <span class="email">@davidwarner</span>
+                                 </div>
+                              </div>
+                              <div class="profile-info-list">
+                                 <a class="profile-info-item" href="user-change-password.html">
+                                    <span class="icon">
+                                      <i class="fi fi-bs-key"></i>
+                                    </span>
+                                    <span class="text">Change Password</span>
+                                 </a>
+                                 <a class="profile-info-item" href="user-settings.html">
+                                    <span class="icon">
+                                      <i class="fi fi-rr-settings"></i>
+                                    </span>
+                                    <span class="text">Settings</span>
+                                 </a>
+                                 <a class="profile-info-item" href="profile-2FA.html">
+                                    <span class="icon">
+                                       <i class="fi fi-rs-shield-check"></i>
+                                    </span>
+                                    <span class="text">2FA Security</span>
+                                 </a>
+                                 <a class="profile-info-item has-logout" href="../auth/sign-in.html">
+                                    <span class="icon">
+                                       <i class="fi fi-rs-sign-out-alt"></i>
+                                    </span>
+                                    <span class="text">Log Out</span>
+                                 </a>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <!-- Page header end -->
+
+      <!-- Page body start-->
+      <div class="app-page-body-wrapper">
+
+         <!-- Page sidebar start-->
+         <div class="app-sidebar-wrapper">
+            <!-- app sidebar -->
+            <div class="app-sidebar" id="sidebar">
+               <div class="main-sidebar-header">
+                  <a href="user-dashboard.html" class="sidebar-logo">
+                     <img class="main-logo" src="../assets/images/logo/logo.svg" alt="logo">
+                  </a>
+                  <button class="toggle-sidebar d-xl-none">
+                     <span class="bar-icon is-sidebar">
+                        <i class="fi fi-bs-angle-right"></i>
+                     </span>
+                  </button>
+               </div>
+               <div class="main-sidebar" id="simple-bar">
+                  <nav class="main-menu-container nav nav-pills flex-column sub-open">
+                     <ul class="main-menu">
+                        <!-- Slide -->
+                        <li class="slide active">
+                           <a href="user-dashboard.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                              <i class="fi fi-rr-apps"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Dashboard</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="withdraw-money.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-wallet"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Withdraw Money</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                          <a href="load-money.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-money"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Load Money</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="found-request.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                               <i class="fi fi-rr-search"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Fund Request</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="pay-bill.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-receipt"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Pay Bill</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="transactions.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-arrows-repeat"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Transactions</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="saved-billers.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-bookmark"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Saved Billers</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="referral-program.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-user-add"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Referral Program</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="support-tickets.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-life-ring"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Support Tickets</span>
+                           </a>
+                        </li>
+                        <!-- Slide -->
+                        <li class="slide">
+                           <a href="user-settings.html" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-rr-settings"></i>
+                              </div>
+                              <span class="sidebar-menu-label">Settings</span>
+                           </a>
+                        </li>
+                        <!-- has need multiLevel menu default none -->
+                        <li class="sidebar-menu-category d-none"><span class="category-name">MultiLevel</span></li>
+                        <li class="slide has-sub d-none">
+                           <a href="javascript:void(0);" class="sidebar-menu-item">
+                              <div class="side-menu-icon">
+                                 <i class="fi fi-br-angle-right"></i>
+                              </div>
+                              <span class="sidebar-menu-label">MultiLevel Menu</span>
+                              <i class="fa-regular fa-angle-down side-menu-angle"></i>
+                           </a>
+                           <ul class="sidebar-menu child1">
+                              <li class="slide">
+                                 <a href="javascript:void(0);" class="sidebar-menu-item">Level-1.0</a>
+                              </li>
+                              <li class="slide has-sub">
+                                 <a href="javascript:void(0);" class="sidebar-menu-item">Level-2.0
+                                    <i class="fa-regular fa-angle-down side-menu-angle"></i></a>
+                                 <ul class="sidebar-menu child2">
+                                    <li class="slide">
+                                       <a href="javascript:void(0);" class="sidebar-menu-item">Level-2.1</a>
+                                    </li>
+                                    <li class="slide has-sub">
+                                       <a href="javascript:void(0);" class="sidebar-menu-item">Level-2.2
+                                          <i class="fa-regular fa-angle-down side-menu-angle"></i></a>
+                                       <ul class="sidebar-menu child3">
+                                          <li class="slide">
+                                             <a href="javascript:void(0);" class="sidebar-menu-item">Level-3.0</a>
+                                          </li>
+                                          <li class="slide">
+                                             <a href="leaves-employee.html" class="sidebar-menu-item">Level-3.0</a>
+                                          </li>
+                                       </ul>
+                                    </li>
+                                 </ul>
+                              </li>
+                           </ul>
+                        </li>
+                     </ul>
+                  </nav>
+               </div>
+            </div>
+         </div>
+         <!-- Page sidebar end-->
+
+         <!-- App page body contents start -->
+         <div class="app-page-body">
+            <div class="row gy-20">
+               <div class="col-xl-12">
+                  <div class="row gy-20">
+                     <div class="col-xxl-9 col-xl-8">
+                        <div class="row gy-20">
+                           <div class="col-xl-12">
+                              <div class="asset-summary-area">
+                                 <div class="card-heading">
+                                    <h4 class="title">My Services</h4>
+                                    <div class="link-inner">
+                                       <a class="td-underline-btn" href="#">See all</a>
+                                    </div>
+                                 </div>
+                                 <div class="asset-widget-grid">
+                                    <div class="asset-card">
+                                       <div class="asset-header">
+                                          <div class="asset-icon">
+                                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                   d="M12.5663 24H8.71931L10.7193 16H6.58631C6.18688 15.9998 5.79303 15.9062 5.43623 15.7267C5.07943 15.5472 4.76957 15.2867 4.53141 14.966C4.29325 14.6454 4.1334 14.2734 4.06462 13.88C3.99584 13.4865 4.02005 13.0824 4.13531 12.7L7.97631 0H17.4433L14.4433 8H18.4663C18.924 8.00029 19.3731 8.1246 19.7658 8.35972C20.1585 8.59484 20.4802 8.93197 20.6966 9.33529C20.9131 9.73861 21.0162 10.193 20.995 10.6503C20.9738 11.1075 20.8291 11.5504 20.5763 11.932L12.5663 24ZM11.2813 22H11.4933L18.9093 10.826C18.9624 10.7459 18.9929 10.6528 18.9973 10.5568C19.0018 10.4607 18.9802 10.3653 18.9348 10.2806C18.8893 10.1958 18.8218 10.125 18.7393 10.0756C18.6568 10.0262 18.5625 10.0001 18.4663 10H11.5573L14.5573 2H9.46031L6.04931 13.276C6.02385 13.3599 6.01838 13.4485 6.03335 13.5348C6.04832 13.6212 6.08331 13.7028 6.13552 13.7732C6.18772 13.8436 6.25569 13.9008 6.33397 13.9401C6.41226 13.9795 6.49868 14 6.58631 14H13.2863L11.2813 22Z"
+                                                   fill="black" />
+                                             </svg>
+                                          </div>
+                                          <div class="asset-info">
+                                             <h3>Electricity Bills</h3>
+                                             <p>Power Company Payments</p>
+                                          </div>
+                                       </div>
+                                       <div class="asset-value">$12,450.75</div>
+                                       <div class="asset-change positive">
+                                          ↗ +8.5% Commission
+                                       </div>
+                                    </div>
+                                    <div class="asset-card">
+                                       <div class="asset-header">
+                                          <div class="asset-icon">
+                                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                   d="M11.9999 23.9999C10.0221 23.9999 8.0887 23.4134 6.44424 22.3146C4.79977 21.2158 3.51807 19.654 2.7612 17.8268C2.00434 15.9995 1.8063 13.9889 2.19214 12.0491C2.57799 10.1093 3.53037 8.32746 4.92887 6.92894L11.9999 0.0129395L19.0629 6.92094C20.9383 8.79738 21.9924 11.3413 21.9939 13.9943C21.9954 16.6472 20.9441 19.1924 19.0709 21.0709C18.1444 22.0024 17.0424 22.7408 15.8287 23.2436C14.615 23.7464 13.3136 24.0034 11.9999 23.9999ZM11.9999 2.81094L6.33487 8.35094C5.21801 9.47102 4.45826 10.897 4.15163 12.4488C3.84499 14.0005 4.00524 15.6083 4.61212 17.069C5.21899 18.5297 6.24526 19.7778 7.56122 20.6554C8.87718 21.533 10.4238 22.0008 12.0055 21.9996C13.5873 21.9985 15.1332 21.5285 16.4479 20.6491C17.7626 19.7696 18.7871 18.5202 19.3919 17.0586C19.9968 15.597 20.1547 13.989 19.8459 12.4377C19.5371 10.8864 18.7753 9.46144 17.6569 8.34294L11.9999 2.81094ZM8.99987 9.99994C8.80209 9.99994 8.60875 10.0586 8.4443 10.1685C8.27985 10.2784 8.15168 10.4345 8.07599 10.6173C8.0003 10.8 7.9805 11.0011 8.01908 11.195C8.05767 11.389 8.15291 11.5672 8.29276 11.707C8.43262 11.8469 8.6108 11.9421 8.80478 11.9807C8.99876 12.0193 9.19983 11.9995 9.38255 11.9238C9.56528 11.8481 9.72146 11.72 9.83134 11.5555C9.94122 11.3911 9.99987 11.1977 9.99987 10.9999C9.99987 10.7347 9.89451 10.4804 9.70698 10.2928C9.51944 10.1053 9.26509 9.99994 8.99987 9.99994ZM14.9999 15.9999C14.8021 15.9999 14.6087 16.0586 14.4443 16.1685C14.2799 16.2784 14.1517 16.4345 14.076 16.6173C14.0003 16.8 13.9805 17.0011 14.0191 17.195C14.0577 17.389 14.1529 17.5672 14.2928 17.707C14.4326 17.8469 14.6108 17.9421 14.8048 17.9807C14.9988 18.0193 15.1998 17.9995 15.3826 17.9238C15.5653 17.8481 15.7215 17.72 15.8313 17.5555C15.9412 17.3911 15.9999 17.1977 15.9999 16.9999C15.9999 16.7347 15.8945 16.4804 15.707 16.2928C15.5194 16.1053 15.2651 15.9999 14.9999 15.9999ZM8.43387 17.9999H10.7659L15.5659 9.99994H13.2339L8.43387 17.9999Z"
+                                                   fill="black" />
+                                             </svg>
+                                          </div>
+                                          <div class="asset-info">
+                                             <h3>Water Bills</h3>
+                                             <p>Municipal Water Payments</p>
+                                          </div>
+                                       </div>
+                                       <div class="asset-value">$12,450.75</div>
+                                       <div class="asset-change positive">
+                                          ↗ +8.5% Commission
+                                       </div>
+                                    </div>
+                                    <div class="asset-card">
+                                       <div class="asset-header">
+                                          <div class="asset-icon">
+                                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <g clip-path="url(#clip0_222_36)">
+                                                   <path
+                                                      d="M20.5252 9.73159C18.8863 6.19738 15.78 3.96833 15.6486 3.87518L14.7046 3.20605C14.5662 4.47661 14.2923 5.38587 14.0035 5.90339C12.3247 4.55575 11.1805 2.6814 10.9673 1.1461L10.8082 0L9.86419 0.669085C9.70039 0.785209 5.829 3.56319 3.78654 7.96789C3.09814 9.45247 2.65512 11.1086 2.50542 12.7573C2.34598 14.5134 2.53332 16.1765 3.04723 17.5669C3.72625 19.4042 5.03165 21.0588 6.72283 22.226C8.02388 23.1239 9.50545 23.705 10.9938 23.9136C11.3203 23.9702 11.7973 24 12.2156 24C16.4499 24 20.0263 21.2811 21.1413 17.3922C21.8534 14.963 21.6231 12.0993 20.5252 9.73159ZM11.9984 22.5936C10.9332 22.5936 10.0667 21.727 10.0667 20.6618C10.0667 19.7234 10.6794 18.815 11.1934 18.2181C11.4813 17.8837 11.7728 17.6059 11.9984 17.4071C12.224 17.6059 12.5155 17.8837 12.8034 18.2181C13.3174 18.815 13.9301 19.7235 13.9301 20.6618C13.9301 21.727 13.0636 22.5936 11.9984 22.5936ZM15.3043 21.1199C15.325 20.97 15.3366 20.8173 15.3366 20.6619C15.3366 18.0798 12.1178 15.7172 11.9984 15.6306C11.8789 15.7172 8.66024 18.0798 8.66024 20.6619C8.66024 20.8173 8.67177 20.97 8.69244 21.1199C7.98074 20.3305 7.54681 19.286 7.54681 18.142C7.54681 14.8491 10.8244 11.8583 11.999 10.8925C13.1743 11.8568 16.45 14.8409 16.45 18.142C16.45 19.286 16.0161 20.3305 15.3043 21.1199ZM19.7905 17.0006C19.3442 18.5574 18.4125 19.8921 17.1827 20.8669C17.6126 20.0524 17.8564 19.1252 17.8564 18.142C17.8564 13.4298 12.2208 9.29087 11.9984 9.12974C11.9984 9.12974 10.2163 10.4279 8.88986 11.9564C7.06544 14.0587 6.14039 16.1398 6.14039 18.142C6.14039 18.9 6.28515 19.6248 6.54839 20.2903C5.58611 19.4035 4.81989 18.3061 4.36641 17.0793C3.4895 14.7067 3.76272 11.3625 5.06255 8.55952C6.39242 5.69149 8.63051 3.52118 9.84061 2.48657C10.3202 3.95596 11.3261 5.38676 12.8426 6.75348C13.1081 6.99276 14.2893 7.97056 14.2893 7.97056C14.9881 7.19285 15.4393 6.25598 15.6498 5.68539C16.6279 6.54472 18.2596 8.18902 19.2492 10.3233C20.1936 12.3596 20.4013 14.9167 19.7905 17.0006Z"
+                                                      fill="black" />
+                                                </g>
+                                                <defs>
+                                                   <clipPath id="clip0_222_36">
+                                                      <rect width="24" height="24" fill="white" />
+                                                   </clipPath>
+                                                </defs>
+                                             </svg>
+                                          </div>
+                                          <div class="asset-info">
+                                             <h3>Gas Bills</h3>
+                                             <p>Natural Gas Payments</p>
+                                          </div>
+                                       </div>
+                                       <div class="asset-value">$12,450.75</div>
+                                       <div class="asset-change positive">
+                                          ↗ +8.5% Commission
+                                       </div>
+                                    </div>
+                                    <div class="asset-card">
+                                       <div class="asset-header">
+                                          <div class="asset-icon">
+                                             <svg width="24" height="24" viewBox="0 0 683 683" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <g clip-path="url(#clip0_222_126)">
+                                                   <mask id="mask0_222_126" style="mask-type:luminance"
+                                                      maskUnits="userSpaceOnUse" x="0" y="0" width="683" height="683">
+                                                      <path d="M0 0.00012207H682.667V682.667H0V0.00012207Z"
+                                                         fill="white" />
+                                                   </mask>
+                                                   <g mask="url(#mask0_222_126)">
+                                                      <path
+                                                         d="M195.261 482.572C192.381 479.956 189.549 477.258 186.768 474.477C93.0423 380.752 93.0423 228.792 186.768 135.066L526.18 474.477C459.945 540.712 364.628 560.14 281.333 532.76"
+                                                         stroke="black" stroke-width="40" stroke-miterlimit="10"
+                                                         stroke-linecap="round" stroke-linejoin="round" />
+                                                      <path d="M356.45 304.718L413.042 248.203" stroke="black"
+                                                         stroke-width="40" stroke-miterlimit="10" stroke-linecap="round"
+                                                         stroke-linejoin="round" />
+                                                      <path
+                                                         d="M395.981 25.0886C462.544 9.6393 534.184 29.9126 582.779 78.526C620.512 116.241 641.333 166.475 641.333 219.913C641.333 223.858 641.216 227.783 640.981 231.71"
+                                                         stroke="black" stroke-width="40" stroke-miterlimit="10"
+                                                         stroke-linecap="round" stroke-linejoin="round" />
+                                                      <path
+                                                         d="M414.048 103.01C422.891 100.964 432.031 99.9132 441.333 99.9132C473.384 99.9132 503.52 112.393 526.177 135.069C548.853 157.725 561.333 187.862 561.333 219.913C561.333 222.353 561.261 224.782 561.117 227.198"
+                                                         stroke="black" stroke-width="40" stroke-miterlimit="10"
+                                                         stroke-linecap="round" stroke-linejoin="round" />
+                                                      <path
+                                                         d="M469.611 191.634C485.231 207.256 485.231 232.582 469.611 248.202C453.99 263.824 428.664 263.824 413.042 248.202C397.421 232.582 397.421 207.256 413.042 191.634C428.664 176.013 453.99 176.013 469.611 191.634Z"
+                                                         stroke="black" stroke-width="40" stroke-miterlimit="10"
+                                                         stroke-linecap="round" stroke-linejoin="round" />
+                                                      <path d="M41.333 662.667H361.333" stroke="black" stroke-width="40"
+                                                         stroke-miterlimit="10" stroke-linecap="round"
+                                                         stroke-linejoin="round" />
+                                                      <path
+                                                         d="M121.333 662.667L212.102 442.153C217.692 428.739 230.8 420 245.333 420C265.216 420 281.333 436.117 281.333 456V662.667"
+                                                         stroke="black" stroke-width="40" stroke-miterlimit="10"
+                                                         stroke-linecap="round" stroke-linejoin="round" />
+                                                   </g>
+                                                </g>
+                                                <defs>
+                                                   <clipPath id="clip0_222_126">
+                                                      <rect width="682.667" height="682.667" fill="white" />
+                                                   </clipPath>
+                                                </defs>
+                                             </svg>
+                                          </div>
+                                          <div class="asset-info">
+                                             <h3>Internet & Cable</h3>
+                                             <p>ISP & Cable Payments</p>
+                                          </div>
+                                       </div>
+                                       <div class="asset-value">$12,450.75</div>
+                                       <div class="asset-change positive">
+                                          ↗ +8.5% Commission
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="col-xxl-12">
+                              <div class="card-heading">
+                                 <h4 class="title">Commission Revenue</h4>
+                                 <div class="chart-filter">
+                                    <select class="form-select">
+                                       <option id="one_month">Monthly</option>
+                                       <option>Daily</option>
+                                       <option>Monthly</option>
+                                       <option>Quarterly</option>
+                                       <option>Yearly</option>
+                                    </select>
+                                 </div>
+                              </div>
+                              <div class="default-chart-box">
+                                 <div id="CommissionRevenueChart"></div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="col-xxl-3 col-xl-4">
+                        <div class="row">
+                           <div class="col-xxl-12 col-xl-12 col-lg-6 col-md-6 col-sm-6">
+                              <!-- Balance Card -->
+                              <div class="balance-card mb-20">
+                                 <div class="balance-thumb">
+                                    <img src="../assets/images/avatar/avatar-01.png" alt="Balance">
+                                 </div>
+                                 <div class="balance-label">Your Balance</div>
+                                 <h3 class="balance-amount">$2,847.50</h3>
+                                 <div class="balance-stats">
+                                    <div class="stat">
+                                       <div class="stat-value">$487</div>
+                                       <div class="stat-label">This Week</div>
+                                    </div>
+                                    <div class="stat">
+                                       <div class="stat-value">$1,856</div>
+                                       <div class="stat-label">This Month</div>
+                                    </div>
+                                 </div>
+                                 <button class="td-btn w-100">Withdraw Earnings</button>
+                              </div>
+                           </div>
+                           <div class="col-xxl-12 col-xl-12 col-lg-6 col-md-6 col-sm-6">
+                              <!-- Quick Pay Converter -->
+                              <div class="converter-card mb-20">
+                                 <h3 class="converter-title">Quick Bill Payment</h3>
+                                 <div class="td-form-group">
+                                   <div class="input-field">
+                                     <input type="text" class="form-control" placeholder="Enter bill amount">
+                                   </div>
+                                 </div>
+                                 <div class="td-form-group">
+                                    <div class="input-field">
+                                       <select class="form-select select2Icons form-control" id="serviceType" name="serviceType" required>
+                                          <option value="" selected disabled hidden>Select Service Type</option>
+                                          <option value="Electricity" data-icon="fi fi-rs-bolt">Electricity</option>
+                                          <option value="Water" data-icon="fi fi-rs-raindrops">Water</option>
+                                          <option value="Gas" data-icon="fi fi-rs-gas-pump">Gas</option>
+                                          <option value="Internet" data-icon="fi fi-rs-wifi">Internet</option>
+                                       </select>
+                                    </div>
+                                 </div>
+                                 <div class="td-form-group">
+                                    <div class="input-field">
+                                       <input type="text" class="form-control" placeholder="Customer ID">
+                                    </div>
+                                 </div>
+                                 <div class="td-form-group">
+                                    <div class="input-field">
+                                       <select class="form-select select2Icons form-control" id="paymentMethod" name="paymentMethod" required>
+                                          <option value="" selected disabled hidden>Select Payment Method</option>
+                                          <option value="Credit Card" data-icon="fi fi-rs-credit-card">Credit Card</option>
+                                          <option value="Debit Card" data-icon="fi fi-rs-credit-card">Debit Card</option>
+                                          <option value="Net Banking" data-icon="fi fi-rs-bank">Net Banking</option>
+                                       </select>
+                                    </div>
+                                 </div>
+                                 <div class="btn-link">
+                                    <button class="td-btn w-100">Process Payment</button>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-xxl-12">
+                  <div class="card-heading">
+                     <h6 class="title">Transaction History</h6>
+                     <div class="chart-filter">
+                        <select class="form-select">
+                           <option>Last 24 hours</option>
+                           <option>Last 3 days</option>
+                           <option>Last 7 days</option>
+                           <option>Last 30 days</option>
+                        </select>
+                     </div>
+                  </div>
+                  <div class="transition-table-area">
+                     <!-- Recent history table -->
+                     <div class="default-table-wrapper table-responsive">
+                        <table class="td-table recent-table">
+                           <thead>
+                              <tr>
+                                 <th>Description</th>
+                                 <th>Transection ID</th>
+                                 <th>Type</th>
+                                 <th>Amount</th>
+                                 <th>Charge</th>
+                                 <th>Method</th>
+                                 <th>Status</th>
+                              </tr>
+                           </thead>
+                           <tbody>
+                              <tr>
+                                 <td>
+                                    <div class="table-description">
+                                       <div class="thumb">
+                                          <img src="../assets/images/avatar/avatar-01.png" alt="Avatar">
+                                       </div>
+                                       <div class="contents">
+                                          <h6 class="title">Jane Cooper</h6>
+                                          <span class="date">June 30, 2025 - 11:42 AM</span>
+                                       </div>
+                                    </div>
+                                 </td>
+                                 <td>
+                                    <span class="fw-5">#TXN-84932</span>
+                                 </td>
+                                 <td><span class="fw-5">Withdraw</span></td>
+                                 <td>
+                                    <span class="text-green fw-5">$1000.00</span>
+                                 </td>
+                                 <td>
+                                    <span class="danger-text fw-5">$10.00</span>
+                                 </td>
+                                 <td>
+                                    <span class="text-heading fw-5">System</span>
+                                 </td>
+                                 <td>
+                                    <span class="td-badge badge-success">Success</span>
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td>
+                                    <div class="table-description">
+                                       <div class="thumb">
+                                          <span class="user-text">S</span>
+                                       </div>
+                                       <div class="contents">
+                                          <h6 class="title">Jenny Wilson</h6>
+                                          <span class="date">June 30, 2025 - 11:42 AM</span>
+                                       </div>
+                                    </div>
+                                 </td>
+                                 <td>
+                                    <span class="fw-5">#TXN-84932</span>
+                                 </td>
+                                 <td><span class="fw-5">Withdraw</span></td>
+                                 <td>
+                                    <span class="text-green fw-5">$1000.00</span>
+                                 </td>
+                                 <td>
+                                    <span class="danger-text fw-5">$10.00</span>
+                                 </td>
+                                 <td>
+                                    <span class="text-heading fw-5">System</span>
+                                 </td>
+                                 <td>
+                                    <span class="td-badge badge-success">Success</span>
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td>
+                                    <div class="table-description">
+                                       <div class="thumb">
+                                          <img src="../assets/images/avatar/avatar-01.png" alt="Avatar">
+                                       </div>
+                                       <div class="contents">
+                                          <h6 class="title">Cameron Williamson</h6>
+                                          <span class="date">June 30, 2025 - 11:42 AM</span>
+                                       </div>
+                                    </div>
+                                 </td>
+                                 <td>
+                                    <span class="fw-5">#TXN-84932</span>
+                                 </td>
+                                 <td><span class="fw-5">Withdraw</span></td>
+                                 <td>
+                                    <span class="text-green fw-5">$1000.00</span>
+                                 </td>
+                                 <td>
+                                    <span class="danger-text fw-5">$10.00</span>
+                                 </td>
+                                 <td>
+                                    <span class="text-heading fw-5">System</span>
+                                 </td>
+                                 <td>
+                                    <span class="td-badge badge-success">Success</span>
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td>
+                                    <div class="table-description">
+                                       <div class="thumb is-danger">
+                                          <span class="user-text">A</span>
+                                       </div>
+                                       <div class="contents">
+                                          <h6 class="title">Jacob Jones</h6>
+                                          <span class="date">June 30, 2025 - 11:42 AM</span>
+                                       </div>
+                                    </div>
+                                 </td>
+                                 <td>
+                                    <span class="fw-5">#TXN-84932</span>
+                                 </td>
+                                 <td><span class="fw-5">Withdraw</span></td>
+                                 <td>
+                                    <span class="text-green fw-5">$1000.00</span>
+                                 </td>
+                                 <td>
+                                    <span class="danger-text fw-5">$10.00</span>
+                                 </td>
+                                 <td>
+                                    <span class="text-heading fw-5">System</span>
+                                 </td>
+                                 <td>
+                                    <span class="td-badge badge-warning">Panding</span>
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td>
+                                    <div class="table-description">
+                                       <div class="thumb">
+                                          <img src="../assets/images/avatar/avatar-01.png" alt="Avatar">
+                                       </div>
+                                       <div class="contents">
+                                          <h6 class="title">Cody Fisher</h6>
+                                          <span class="date">June 30, 2025 - 11:42 AM</span>
+                                       </div>
+                                    </div>
+                                 </td>
+                                 <td>
+                                    <span class="fw-5">#TXN-84932</span>
+                                 </td>
+                                 <td><span class="fw-5">Withdraw</span></td>
+                                 <td>
+                                    <span class="text-green fw-5">$1000.00</span>
+                                 </td>
+                                 <td>
+                                    <span class="danger-text fw-5">$10.00</span>
+                                 </td>
+                                 <td>
+                                    <span class="text-heading fw-5">System</span>
+                                 </td>
+                                 <td>
+                                    <span class="td-badge badge-success">Success</span>
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td>
+                                    <div class="table-description">
+                                       <div class="thumb">
+                                          <span class="user-text">M</span>
+                                       </div>
+                                       <div class="contents">
+                                          <h6 class="title">Albert Flores</h6>
+                                          <span class="date">June 30, 2025 - 11:42 AM</span>
+                                       </div>
+                                    </div>
+                                 </td>
+                                 <td>
+                                    <span class="fw-5">#TXN-84932</span>
+                                 </td>
+                                 <td><span class="fw-5">Withdraw</span></td>
+                                 <td>
+                                    <span class="text-green fw-5">$1000.00</span>
+                                 </td>
+                                 <td>
+                                    <span class="danger-text fw-5">$10.00</span>
+                                 </td>
+                                 <td>
+                                    <span class="text-heading fw-5">System</span>
+                                 </td>
+                                 <td>
+                                    <span class="td-badge badge-warning">Pending</span>
+                                 </td>
+                              </tr>
+                              <!-- Add more rows as necessary -->
+                           </tbody>
+                        </table>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <!-- App page body contents end -->
+      </div>
+      <!-- Page body end-->
+
+   </div>
+   <!-- Page wrapper end-->
+
+   <!-- JS here -->
+   <script src="../assets/js/jquery-3.7.1.min.js"></script>
+   <script src="../assets/js/bootstrap.bundle.min.js"></script>
+   <script src="../assets/js/popper.min.js"></script>
+   <script src="../assets/js/apexcharts.min.js"></script>
+   <script src="../assets/js/dashboard-script.js"></script>
+   <script src="../assets/js/sidebar-menu.js"></script>
+   <script src="../assets/js/select2.js"></script>
+   <script src="../assets/js/main.js"></script>
+   <script>
+      if (jQuery("#CommissionRevenueChart").length > 0) {
+
+         var options = {
+            series: [{
+               data: [
+                  [1327359600000, 30.95],
+                  [1327446000000, 31.34],
+                  [1327532400000, 31.18],
+                  [1327618800000, 31.05],
+                  [1327878000000, 31.00],
+                  [1327964400000, 30.95],
+                  [1328050800000, 31.24],
+                  [1328137200000, 31.29],
+                  [1328223600000, 31.85],
+                  [1328482800000, 31.86],
+                  [1328569200000, 32.28],
+                  [1328655600000, 32.10],
+                  [1328742000000, 32.65],
+                  [1328828400000, 32.21],
+                  [1329087600000, 32.35],
+                  [1329174000000, 32.44],
+                  [1329260400000, 32.46],
+                  [1329346800000, 32.86],
+                  [1329433200000, 32.75],
+                  [1329778800000, 32.54],
+                  [1329865200000, 32.33],
+                  [1329951600000, 32.97],
+                  [1330038000000, 33.41],
+                  [1330297200000, 33.27],
+                  [1330383600000, 33.27],
+                  [1330470000000, 32.89],
+                  [1330556400000, 33.10],
+                  [1330642800000, 33.73],
+                  [1330902000000, 33.22],
+                  [1330988400000, 31.99],
+                  [1331074800000, 32.41],
+                  [1331161200000, 33.05],
+                  [1331247600000, 33.64],
+                  [1331506800000, 33.56],
+                  [1331593200000, 34.22],
+                  [1331679600000, 33.77],
+                  [1331766000000, 34.17],
+                  [1331852400000, 33.82],
+                  [1332111600000, 34.51],
+                  [1332198000000, 33.16],
+                  [1332284400000, 33.56],
+                  [1332370800000, 33.71],
+                  [1332457200000, 33.81],
+                  [1332712800000, 34.40],
+                  [1332799200000, 34.63],
+                  [1332885600000, 34.46],
+                  [1332972000000, 34.48],
+                  [1333058400000, 34.31],
+                  [1333317600000, 34.70],
+                  [1333404000000, 34.31],
+                  [1333490400000, 33.46],
+                  [1333576800000, 33.59],
+                  [1333922400000, 33.22],
+                  [1334008800000, 32.61],
+                  [1334095200000, 33.01],
+                  [1334181600000, 33.55],
+                  [1334268000000, 33.18],
+                  [1334527200000, 32.84],
+                  [1334613600000, 33.84],
+                  [1334700000000, 33.39],
+                  [1334786400000, 32.91],
+                  [1334872800000, 33.06],
+                  [1335132000000, 32.62],
+                  [1335218400000, 32.40],
+                  [1335304800000, 33.13],
+                  [1335391200000, 33.26],
+                  [1335477600000, 33.58],
+                  [1335736800000, 33.55],
+                  [1335823200000, 33.77],
+                  [1335909600000, 33.76],
+                  [1335996000000, 33.32],
+                  [1336082400000, 32.61],
+                  [1336341600000, 32.52],
+                  [1336428000000, 32.67],
+                  [1336514400000, 32.52],
+                  [1336600800000, 31.92],
+                  [1336687200000, 32.20],
+                  [1336946400000, 32.23],
+                  [1337032800000, 32.33],
+                  [1337119200000, 32.36],
+                  [1337205600000, 32.01],
+                  [1337292000000, 31.31],
+                  [1337551200000, 32.01],
+                  [1337637600000, 32.01],
+                  [1337724000000, 32.18],
+                  [1337810400000, 31.54],
+                  [1337896800000, 31.60],
+                  [1338242400000, 32.05],
+                  [1338328800000, 31.29],
+                  [1338415200000, 31.05],
+                  [1338501600000, 29.82],
+                  [1338760800000, 30.31],
+                  [1338847200000, 30.70],
+                  [1338933600000, 31.69],
+                  [1339020000000, 31.32],
+                  [1339106400000, 31.65],
+                  [1339365600000, 31.13],
+                  [1339452000000, 31.77],
+                  [1339538400000, 31.79],
+                  [1339624800000, 31.67],
+                  [1339711200000, 32.39],
+                  [1339970400000, 32.63],
+                  [1340056800000, 32.89],
+                  [1340143200000, 31.99],
+                  [1340229600000, 31.23],
+                  [1340316000000, 31.57],
+                  [1340575200000, 30.84],
+                  [1340661600000, 31.07],
+                  [1340748000000, 31.41],
+                  [1340834400000, 31.17],
+                  [1340920800000, 32.37],
+                  [1341180000000, 32.19],
+                  [1341266400000, 32.51],
+                  [1341439200000, 32.53],
+                  [1341525600000, 31.37],
+                  [1341784800000, 30.43],
+                  [1341871200000, 30.44],
+                  [1341957600000, 30.20],
+                  [1342044000000, 30.14],
+                  [1342130400000, 30.65],
+                  [1342389600000, 30.40],
+                  [1342476000000, 30.65],
+                  [1342562400000, 31.43],
+                  [1342648800000, 31.89],
+                  [1342735200000, 31.38],
+                  [1342994400000, 30.64],
+                  [1343080800000, 30.02],
+                  [1343167200000, 30.33],
+                  [1343253600000, 30.95],
+                  [1343340000000, 31.89],
+                  [1343599200000, 31.01],
+                  [1343685600000, 30.88],
+                  [1343772000000, 30.69],
+                  [1343858400000, 30.58],
+                  [1343944800000, 32.02],
+                  [1344204000000, 32.14],
+                  [1344290400000, 32.37],
+                  [1344376800000, 32.51],
+                  [1344463200000, 32.65],
+                  [1344549600000, 32.64],
+                  [1344808800000, 32.27],
+                  [1344895200000, 32.10],
+                  [1344981600000, 32.91],
+                  [1345068000000, 33.65],
+                  [1345154400000, 33.80],
+                  [1345413600000, 33.92],
+                  [1345500000000, 33.75],
+                  [1345586400000, 33.84],
+                  [1345672800000, 33.50],
+                  [1345759200000, 32.26],
+                  [1346018400000, 32.32],
+                  [1346104800000, 32.06],
+                  [1346191200000, 31.96],
+                  [1346277600000, 31.46],
+                  [1346364000000, 31.27],
+                  [1346709600000, 31.43],
+                  [1346796000000, 32.26],
+                  [1346882400000, 32.79],
+                  [1346968800000, 32.46],
+                  [1347228000000, 32.13],
+                  [1347314400000, 32.43],
+                  [1347400800000, 32.42],
+                  [1347487200000, 32.81],
+                  [1347573600000, 33.34],
+                  [1347832800000, 33.41],
+                  [1347919200000, 32.57],
+                  [1348005600000, 33.12],
+                  [1348092000000, 34.53],
+                  [1348178400000, 33.83],
+                  [1348437600000, 33.41],
+                  [1348524000000, 32.90],
+                  [1348610400000, 32.53],
+                  [1348696800000, 32.80],
+                  [1348783200000, 32.44],
+                  [1349042400000, 32.62],
+                  [1349128800000, 32.57],
+                  [1349215200000, 32.60],
+                  [1349301600000, 32.68],
+                  [1349388000000, 32.47],
+                  [1349647200000, 32.23],
+                  [1349733600000, 31.68],
+                  [1349820000000, 31.51],
+                  [1349906400000, 31.78],
+                  [1349992800000, 31.94],
+                  [1350252000000, 32.33],
+                  [1350338400000, 33.24],
+                  [1350424800000, 33.44],
+                  [1350511200000, 33.48],
+                  [1350597600000, 33.24],
+                  [1350856800000, 33.49],
+                  [1350943200000, 33.31],
+                  [1351029600000, 33.36],
+                  [1351116000000, 33.40],
+                  [1351202400000, 34.01],
+                  [1351638000000, 34.02],
+                  [1351724400000, 34.36],
+                  [1351810800000, 34.39],
+                  [1352070000000, 34.24],
+                  [1352156400000, 34.39],
+                  [1352242800000, 33.47],
+                  [1352329200000, 32.98],
+                  [1352415600000, 32.90],
+                  [1352674800000, 32.70],
+                  [1352761200000, 32.54],
+                  [1352847600000, 32.23],
+                  [1352934000000, 32.64],
+                  [1353020400000, 32.65],
+                  [1353279600000, 32.92],
+                  [1353366000000, 32.64],
+                  [1353452400000, 32.84],
+                  [1353625200000, 33.40],
+                  [1353884400000, 33.30],
+                  [1353970800000, 33.18],
+                  [1354057200000, 33.88],
+                  [1354143600000, 34.09],
+                  [1354230000000, 34.61],
+                  [1354489200000, 34.70],
+                  [1354575600000, 35.30],
+                  [1354662000000, 35.40],
+                  [1354748400000, 35.14],
+                  [1354834800000, 35.48],
+                  [1355094000000, 35.75],
+                  [1355180400000, 35.54],
+                  [1355266800000, 35.96],
+                  [1355353200000, 35.53],
+                  [1355439600000, 37.56],
+                  [1355698800000, 37.42],
+                  [1355785200000, 37.49],
+                  [1355871600000, 38.09],
+                  [1355958000000, 37.87],
+                  [1356044400000, 37.71],
+                  [1356303600000, 37.53],
+                  [1356476400000, 37.55],
+                  [1356562800000, 37.30],
+                  [1356649200000, 36.90],
+                  [1356908400000, 37.68],
+                  [1357081200000, 38.34],
+                  [1357167600000, 37.75],
+                  [1357254000000, 38.13],
+                  [1357513200000, 37.94],
+                  [1357599600000, 38.14],
+                  [1357686000000, 38.66],
+                  [1357772400000, 38.62],
+                  [1357858800000, 38.09],
+                  [1358118000000, 38.16],
+                  [1358204400000, 38.15],
+                  [1358290800000, 37.88],
+                  [1358377200000, 37.73],
+                  [1358463600000, 37.98],
+                  [1358809200000, 37.95],
+                  [1358895600000, 38.25],
+                  [1358982000000, 38.10],
+                  [1359068400000, 38.32],
+                  [1359327600000, 38.24],
+                  [1359414000000, 38.52],
+                  [1359500400000, 37.94],
+                  [1359586800000, 37.83],
+                  [1359673200000, 38.34],
+                  [1359932400000, 38.10],
+                  [1360018800000, 38.51],
+                  [1360105200000, 38.40],
+                  [1360191600000, 38.07],
+                  [1360278000000, 39.12],
+                  [1360537200000, 38.64],
+                  [1360623600000, 38.89],
+                  [1360710000000, 38.81],
+                  [1360796400000, 38.61],
+                  [1360882800000, 38.63],
+                  [1361228400000, 38.99],
+                  [1361314800000, 38.77],
+                  [1361401200000, 38.34],
+                  [1361487600000, 38.55],
+                  [1361746800000, 38.11],
+                  [1361833200000, 38.59],
+                  [1361919600000, 39.60],
+               ]
+            }],
+            chart: {
+               id: 'area-datetime',
+               type: 'area',
+               height: 410,
+               zoom: {
+                  autoScaleYaxis: true
+               }
+            },
+            grid: {
+               borderColor: '#EBEBEB',
+            },
+            stroke: {
+               width: 3,
+            },
+            annotations: {
+               yaxis: [{
+                  y: 30,
+                  borderColor: '#999',
+                  label: {
+                     show: true,
+                     text: 'Peak Revenue',
+                     style: {
+                        color: "#fff",
+                        background: '#0070FF'
+
+                     }
+                  }
+               }],
+               xaxis: [{
+                  x: new Date('14 Nov 2012').getTime(),
+                  borderColor: '#999',
+                  yAxisIndex: 0,
+                  label: {
+                     show: true,
+                     text: 'Bill Payment Surge',
+                     style: {
+                        color: "#fff",
+                        background: '#0070FF'
+                     }
+                  }
+               }]
+            },
+            dataLabels: {
+               enabled: false
+            },
+            markers: {
+               size: 0,
+               style: 'hollow',
+               colors: ['#0070FF'],
+               strokeColors: '#ffffff',
+            },
+            xaxis: {
+               type: 'datetime',
+               min: new Date('01 Mar 2012').getTime(),
+               tickAmount: 6,
+               style: {
+                  colors: '#0070FF'
+               }
+            },
+            yaxis: {
+               labels: {
+                  style: {
+                     colors: '#333',
+                     fontSize: '12px'
+                  },
+                  offsetX: -6,
+               }
+            },
+            tooltip: {
+               x: {
+                  format: 'dd MMM yyyy'
+               }
+            },
+            colors: ['#0070FF'],
+            fill: {
+               type: 'gradient',
+               gradient: {
+                  shadeIntensity: 1,
+                  opacityFrom: 0.7,
+                  opacityTo: 0.9,
+                  stops: [0, 100]
+               }
+            },
+         };
+
+         var chart = new ApexCharts(document.querySelector("#CommissionRevenueChart"), options);
+         chart.render();
+      }
+      const toolbar = document.querySelector('.apexcharts-toolbar');
+      if (toolbar) {
+         toolbar.style.top = '-10px';
+      }
+   </script>
+</body>
+
+</html>

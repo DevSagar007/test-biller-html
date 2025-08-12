@@ -1,0 +1,150 @@
+@use "../utils" as *;
+
+/*----------------------------------------*/
+/* Accordion styles
+/*----------------------------------------*/
+.td-faq-style {
+    .accordion {
+        .accordion-button {
+            padding: 0;
+            font-size: rem(20);
+            background: transparent;
+            box-shadow: none;
+            font-weight: 700;
+            font-family: var(--td-ff-heading);
+            color: var(--td-heading);
+
+            @media #{$xs,$sm,$lg} {
+                font-size: rem(18);
+            }
+
+            &:not(.collapsed) {
+                border-radius: 0;
+
+                span {
+                    color: var(--td-primary);
+                }
+
+                .accordion-body {
+                    background: var(--td-white);
+                }
+
+                &::after {
+                    background-image: url(../images/icons/multiplication.svg);
+                }
+            }
+
+            &::after {
+                position: absolute;
+                inset-inline-end: 20px;
+                content: "";
+                font-family: var(--td-ff-fontawesome);
+                font-size: 1.125rem;
+                font-weight: 400;
+                text-align: center;
+                top: 50%;
+                transform: translateY(-50%);
+                background-image: url(../images/icons/addition.svg);
+                // filter: invert(1) brightness(1.2);
+            }
+
+            span {
+                padding-inline-end: rem(10);
+                display: inline-block;
+                transition: none;
+            }
+        }
+
+        .accordion-body {
+            background: transparent;
+            border-radius: rem(0);
+            padding: 0px 30px 30px 30px;
+
+            @media #{$xxs} {
+                padding-inline-start: rem(20);
+                padding-inline-end: rem(20);
+            }
+
+            .description {
+                color: var(--td-text-primary);
+
+                strong {
+                    color: var(--td-heading);
+                }
+            }
+
+            .accordion-body-list {
+                margin-top: rem(14);
+
+                ul {
+                    li {
+                        &:not(:last-child) {
+                            margin-bottom: rem(7);
+                        }
+                    }
+                }
+            }
+        }
+
+        .accordion-item {
+
+            position: relative;
+            padding: 1px;
+            display: block;
+            background-color: var(--td-white);
+            border: 0;
+            border-radius: 8px;
+
+            &:not(:last-of-type) {
+                margin-bottom: rem(20);
+            }
+
+            &:not(:first-of-type) {
+                border-top: 0;
+            }
+
+
+            &:last-of-type {
+                &>.accordion-collapse {
+                    border-bottom-right-radius: 0;
+                    border-bottom-left-radius: 0;
+                }
+            }
+
+            &:first-of-type {
+                .accordion-button {
+                    border-top-left-radius: 0;
+                    border-top-right-radius: 0;
+                }
+            }
+
+            &.accordion-active {
+                box-shadow: none;
+                border: 0;
+
+                .accordion-button {
+                    color: var(--td-heading);
+                }
+
+                &:not(:first-of-type) {
+                    border-top: var(--bs-accordion-border-width) solid rgba($white, $alpha: 0.16);
+                }
+
+                .faq-shape-bg {
+                    opacity: 1;
+                }
+            }
+        }
+
+        .accordion-header {
+            button {
+                padding: rem(20) rem(40) rem(20) rem(20);
+                line-height: 1.5;
+
+                @media #{$xs} {
+                    padding: rem(18) rem(35) rem(18) rem(18);
+                }
+            }
+        }
+    }
+}

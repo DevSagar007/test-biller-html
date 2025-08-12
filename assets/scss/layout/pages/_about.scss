@@ -1,0 +1,70 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* About Styles
+/*----------------------------------------*/
+.about-thumb-wrapper {
+    margin-right: 65px;
+
+    @media #{$lg,$xl} {
+        margin-right: 30px;
+    }
+
+    @media #{$xs,$sm,$md,$lg} {
+        margin-right: 0px;
+    }
+}
+
+.about-thumb {
+    img {
+        width: 100%;
+        border-radius: 8px;
+    }
+}
+
+.about-thumb-contents {
+    .about-list-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+
+        .item-icon {
+            width: 50px;
+            height: 50px;
+            flex: 0 0 auto;
+            border-radius: 100%;
+            background-color: #f9f1f1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--td-primary);
+
+            img {
+                width: 30px;
+                height: 30px;
+            }
+
+            svg * {
+                stroke: var(--td-primary);
+            }
+        }
+
+        .item-contents {
+            .title {
+                font-size: 18px;
+            }
+
+            .description {
+                margin-top: 8px;
+                font-size: 14px;
+            }
+        }
+    }
+
+    .items-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 35px;
+    }
+}

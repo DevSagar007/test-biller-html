@@ -1,0 +1,117 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* Partners Styles
+/*----------------------------------------*/
+
+.partners-thumb img {
+    height: 26px;
+    opacity: 0.7;
+}
+
+.testimonial-item {
+    padding: 30px;
+    background: #efefef;
+    border-radius: 8px;
+    height: 100%;
+
+    .rating-icons {
+        display: flex;
+        gap: 14px;
+        margin-bottom: 16px;
+
+        i {
+            color: #f1c40f;
+        }
+    }
+
+    .item-contents {
+        margin-bottom: 24px;
+
+        .title {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 28px;
+        }
+    }
+
+    .admin-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .user-thumb {
+            img {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+            }
+        }
+
+        .user-contents {
+            .title {
+                font-size: 16px;
+                margin-bottom: 2px;
+            }
+
+            .designation {
+                font-size: 14px;
+                color: #6c757d;
+            }
+        }
+    }
+}
+
+.testimonial-slider {
+    .swiper-wrapper {
+        height: 100%;
+    }
+
+    .swiper-slide {
+        height: 100%
+    }
+}
+
+// swiper pagination
+.td-slider-pagination {
+    @include flexbox();
+    gap: 10px;
+
+    .swiper-pagination-bullet {
+        width: 8px;
+        height: 8px;
+        border-radius: 0;
+        margin: 0 !important;
+        background-color: rgba($primary, $alpha: 0.5);
+        opacity: 1;
+        border-radius: 10px;
+        transition: .3s;
+    }
+
+    .swiper-pagination-bullet-active {
+        background-color: var(--td-primary);
+        width: 19px;
+    }
+}
+
+.testimonial-slider-navs {
+    .testimonial-nav-btn {
+        width: 50px;
+        height: 50px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #f9f1f1;
+        border-radius: 50%;
+
+        &:hover {
+            background: var(--td-primary);
+            color: var(--td-white);
+        }
+    }
+}

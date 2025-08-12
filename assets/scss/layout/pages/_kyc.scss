@@ -1,0 +1,96 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* KYC styles 
+/*----------------------------------------*/
+.verification-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.verification-card {
+    background-color: #f9f9f9;
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 20px 20px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+
+    .card-tops {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        gap: 10px;
+
+        @media #{$xs} {
+            flex-direction: column;
+        }
+    }
+
+    .card-contents {
+        .title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .description {
+            font-size: 0.95rem;
+        }
+    }
+
+    .submission-date {
+        font-size: 0.85rem;
+        font-style: italic;
+        margin-bottom: 15px;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    &.card-approved {
+        border-top: 2px solid #48bb78;
+    }
+
+    &.card-rejected {
+        border-top: 2px solid #f56565;
+    }
+
+    &.card-pending {
+        border-top: 2px solid #ed8936;
+    }
+}
+
+.status-badge {
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    position: relative;
+
+    &.badge-approved {
+        background: linear-gradient(135deg, #48bb78, #38a169);
+        color: var(--td-white);
+        // box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+    }
+
+    &.badge-rejected {
+        background: linear-gradient(135deg, #f56565, #e53e3e);
+        color: var(--td-white);
+        // box-shadow: 0 4px 15px rgba(245, 101, 101, 0.3);
+    }
+
+    &.badge-pending {
+        background: linear-gradient(135deg, #ed8936, #dd6b20);
+        color: var(--td-white);
+        // box-shadow: 0 4px 15px rgba(237, 137, 54, 0.3);
+    }
+}

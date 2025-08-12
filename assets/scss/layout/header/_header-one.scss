@@ -1,0 +1,216 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  Header Styles
+/*----------------------------------------*/
+
+// Header transparent
+.header-transparent {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 100%;
+  z-index: 99;
+}
+
+// Active-sticky
+.active-sticky {
+  position: fixed !important;
+  top: 0;
+  z-index: 111;
+  inset-inline-end: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  animation: sticky 0.3s;
+  -webkit-animation: sticky 0.3s;
+  background-color: rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 2px 4px rgba(7, 37, 68, 0.1);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+// Language css
+.language-nav {
+  background-color: transparent;
+  position: relative;
+  @include inline-flex();
+  align-items: center;
+  justify-content: center;
+
+  .translate_wrapper {
+    &.active {
+      .more_lang {
+        display: block;
+        position: absolute;
+        top: calc(100% + 20px);
+        inset-inline-start: 0;
+        background: #171c35;
+        width: 160px;
+        z-index: 31;
+        border-radius: 8px;
+        border: 1px solid #D1D4DA;
+        background: var(--td-white);
+
+        @media #{$xs} {
+          inset-inline-end: -30px;
+        }
+      }
+    }
+  }
+
+  .current_lang {
+    cursor: pointer;
+    overflow: hidden;
+
+    .lang {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      &:not(:last-child) {
+        border-bottom: 1px solid rgba($secondary , $alpha: 0.1);
+      }
+
+      .arrow {
+        font-size: 16px;
+        position: relative;
+        top: 2px;
+      }
+    }
+  }
+
+  .lang.selected {
+    display: none;
+  }
+
+  .lang {
+    >span {
+      &.lang-txt {
+        @include inline-flex();
+        margin-inline-end: 0px;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: capitalize;
+      }
+    }
+
+    span {
+      span {
+        color: var(--td-text-secondary);
+        margin-inline-start: 5px;
+        transition: 0.3s;
+      }
+    }
+  }
+
+  .more_lang {
+    transform: translateY(-20px);
+    opacity: 0;
+    cursor: pointer;
+    display: none;
+    transition: all 0.3s cubic-bezier(0.25, 1.15, 0.35, 1.15);
+    z-index: 1;
+
+    .lang {
+      padding: 8px 16px;
+      @include flexbox();
+      transition: .3s;
+
+      &:first-child {
+        border-radius: 8px 8px 0 0;
+      }
+
+      &:last-child {
+        border-radius: 0 0 8px 8px;
+      }
+
+      &:not(:last-child) {
+        border-bottom: 1px solid rgba($heading , $alpha: 0.1);
+      }
+
+      .lang-txt {
+        font-size: 14px;
+      }
+
+      &:hover {
+        background: #F3F5F9;
+        color: var(--td-heading);
+
+        span {
+          color: var(--td-heading);
+        }
+      }
+    }
+
+    &.active {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+  }
+}
+
+// header styles
+.header-one {
+  border-bottom: 1px solid rgba($heading , $alpha: 0.1);
+
+  @media #{$xs,$sm,$md} {
+    padding: 15px 0;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+  }
+
+  .header-quick-actions {
+    display: flex;
+    align-items: center;
+
+    .has-border {
+      position: relative;
+      padding-right: 24px;
+      margin-right: 24px;
+
+      @media #{$xxs} {
+        margin-right: 16px;
+        padding-right: 16px;
+      }
+
+      &::before {
+        position: absolute;
+        content: "";
+        top: 50%;
+        inset-inline-end: 0;
+        width: 1px;
+        height: 16px;
+        background-color: rgba($heading, $alpha: 0.2);
+        transform: translateY(-50%);
+      }
+    }
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+
+    @media #{$md} {
+      gap: 24px;
+    }
+  }
+
+  .header-btns-wrap {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .lang-box {
+    border-left: 1px solid #e2e8f0;
+  }
+}

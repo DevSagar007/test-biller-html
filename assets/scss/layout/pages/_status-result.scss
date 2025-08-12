@@ -1,0 +1,267 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* Status result Styles
+/*----------------------------------------*/
+
+// status wrapper 
+.status-result-wrapper {
+    background: var(--td-white);
+    border-radius: 12px;
+    padding: 50px 40px;
+    border: 1px solid #e2e8f0;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.05);
+
+    @media #{$xs,$sm,$md} {
+        padding: 50px 30px 30px;
+    }
+
+    @media #{$xxs} {
+        padding: 50px 20px 20px;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .status-icon {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 30px;
+        font-size: 3rem;
+        color: var(--td-white);
+        box-shadow: 0 15px 35px rgba(16, 185, 129, 0.3);
+
+        @media #{$xs,$sm,$md} {
+            width: 80px;
+            height: 80px;
+            font-size: 2.5rem;
+        }
+    }
+
+    .success-title {
+        font-size: 32px;
+        color: #10b981;
+        margin-bottom: 15px;
+
+        @media #{$xs,$sm,$md} {
+            font-size: 28px;
+        }
+
+        @media #{$xxs} {
+            font-size: 24px;
+        }
+    }
+
+    .status-message {
+        font-size: 16px;
+    }
+
+    .transaction-details {
+        background: #f8fafc;
+        border-radius: 8px;
+        padding: 25px;
+        margin: 30px 0;
+        text-align: left;
+
+        h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+
+            &:not(:last-child) {
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            &:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+        }
+
+        .detail-label {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--td-heading);
+        }
+
+        .transaction-id {
+            background: rgba($primary, $alpha: 0.1);
+            color: var(--td-primary);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+    .commission-badge {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: var(--td-white);
+        padding: 15px 25px;
+        border-radius: 12px;
+        margin-top: 20px;
+        display: inline-block;
+        font-weight: 600;
+        box-shadow: 0 8px 16px rgba(16, 185, 129, 0.2);
+
+        .amount {
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+    }
+
+    .receipt-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin: 20px 0;
+        flex-wrap: wrap;
+    }
+
+    .receipt-btn {
+        background: #f8fafc;
+        border: 2px solid #e5e7eb;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all .3s ease;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        &:hover {
+            background: #f1f5f9;
+            border-color: var(--td-primary);
+            color: var(--td-primary);
+        }
+    }
+
+    .support-info {
+        background: #fffbeb;
+        border: 1px solid #fed7aa;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 30px;
+        text-align: center;
+
+        h4 {
+            color: #92400e;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        p {
+            color: #a16207;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+    }
+
+    .support-contact {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 15px;
+        flex-wrap: wrap;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #92400e;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    &.status-rejected {
+        &::before {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        .status-icon {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            box-shadow: 0 15px 35px rgba(239, 68, 68, 0.3);
+        }
+
+        .success-title {
+            color: #ef4444;
+        }
+
+        .error-reason {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            margin-top: 30px;
+
+            @media #{$xs,$sm,$md} {
+                padding: 15px;
+            }
+
+            h4 {
+                color: #dc2626;
+                font-weight: 600;
+                margin-bottom: 10px;
+                font-size: 20px;
+
+                @media #{$xs,$sm,$md} {
+                    font-size: 18px;
+                }
+            }
+
+            p {
+                color: #991b1b;
+                font-size: 0.95rem;
+                line-height: 1.5;
+            }
+        }
+    }
+}

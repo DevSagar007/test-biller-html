@@ -1,0 +1,645 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+   <meta charset="utf-8">
+   <meta http-equiv="x-ua-compatible" content="ie=edge">
+   <title>Blog || Biller - Commission-Based Bill Payment Reseller Script</title>
+   <meta name="description" content="">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <!-- Place favicon.ico in the root directory -->
+   <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+   <!-- CSS here -->
+   <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+   <link rel="stylesheet" href="assets/css/fontawesome-pro.css">
+   <link rel="stylesheet" href="assets/css/swiper.min.css">
+   <link rel="stylesheet" href="assets/css/flag-icon.css">
+   <link rel="stylesheet" href="assets/css/select2.css">
+   <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+   <!--[if lte IE 9]>
+   <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+   <![endif]-->
+
+   <!-- Pre loader start -->
+   <div class="preloader">
+      <div class="spinner"></div>
+   </div>
+   <!-- Pre loader start -->
+
+   <!-- Back to top start -->
+   <div class="back-to-top-wrap">
+      <svg class="backtotop-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+         <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+      </svg>
+   </div>
+   <!-- Back to top end -->
+
+   <!-- Offcanvas area start -->
+   <div class="offcanvas-area">
+      <div class="offcanva-wrapper">
+         <div class="offcanvas-content">
+            <div class="offcanvas-top d-flex justify-content-between align-items-center">
+               <div class="offcanvas-logo">
+                  <a href="index.html">
+                     <img src="assets/images/logo/logo.svg" alt="logo not found">
+                  </a>
+               </div>
+               <div class="offcanvas-close">
+                  <button class="offcanvas-close-icon">
+                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                           stroke-linejoin="round"></path>
+                        <path d="M1 1L11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                           stroke-linejoin="round"></path>
+                     </svg>
+                  </button>
+               </div>
+            </div>
+            <!-- mobile menu -->
+            <div class="mobile-menu">
+               <ul>
+                  <li class="active">
+                     <a href="index.html">Home</a>
+                  </li>
+                  <li>
+                     <a href="about.html"> About Us </a>
+                  </li>
+                  <li>
+                     <a href="pricing.html">Mining Plans</a>
+                  </li>
+                  <li>
+                     <a href="blog.html">Blog</a>
+                  </li>
+                  <li>
+                     <a href="contact.html">Contact</a>
+                  </li>
+               </ul>
+            </div>
+            <div class="offcanvas-bottons">
+               <div class="offcanvas-btns d-flex flex-wrap gap-3">
+                  <a class="td-btn btn-sm btn-primary-outline" href="../auth/sign-up.html">
+                     <span class="btn-text">Login</span>
+                  </a>
+                  <a class="td-btn btn-sm primary-btn" href="../auth/sign-in.html">
+                     <span class="inner-btn">
+                        <span class="btn-text">Register</span>
+                     </span>
+                  </a>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+   <div class="offcanvas-overlay"></div>
+   <!-- Offcanvas area end -->
+
+   <!-- Header section start -->
+   <header>
+      <div class="header-area header-one" id="header-sticky">
+         <div class="container">
+            <div class="header-inner">
+               <div class="header-left">
+                  <div class="header-logo">
+                     <a href="index.html">
+                        <img src="assets/images/logo/logo.svg" alt="Header Logo">
+                     </a>
+                  </div>
+                  <div class="header-menu d-none d-lg-inline-flex">
+                     <div class="td-main-menu">
+                        <nav>
+                           <ul>
+                              <li class="active">
+                                 <a href="index.html">Home</a>
+                              </li>
+                              <li>
+                                 <a href="about.html">About Us</a>
+                              </li>
+                              <li>
+                                 <a href="features.html">Features</a>
+                              </li>
+                              <li>
+                                 <a href="blog.html">Blog</a>
+                              </li>
+                              <li>
+                                 <a href="faq.html">FAQ</a>
+                              </li>
+                              <li>
+                                 <a href="contact.html">Contact</a>
+                              </li>
+                           </ul>
+                        </nav>
+                     </div>
+                  </div>
+               </div>
+               <div class="header-right">
+                  <div class="header-quick-actions">
+                     <div class="language-dropdown has-border">
+                        <div class="language-box language-nav">
+                           <div class="translate_wrapper">
+                              <div class="current_lang">
+                                 <div class="lang">
+                                    <span class="lang-icon"><i class="fa-solid fa-globe"></i></span>
+                                    <span class="lang-txt">English</span>
+                                    <span class="arrow"><i class="fa-regular fa-angle-down"></i></span>
+                                 </div>
+                              </div>
+                              <div class="more_lang">
+                                 <div class="lang selected" data-value="English (US)"><span
+                                       class="lang-txt">English</span></div>
+                                 <div class="lang" data-value="Deutsch"><span class="lang-txt">Deutsch</span></div>
+                                 <div class="lang" data-value="Español"><span class="lang-txt">Español</span></div>
+                                 <div class="lang" data-value="Français"><span class="lang-txt">Français</span></div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="header-btns-wrap d-none d-md-inline-flex">
+                        <a class="td-underline-btn" href="../auth/sign-in.html">
+                           <span class="btn-text">Login</span>
+                        </a>
+                        <a class="td-btn primary-btn btn-sm" href="../auth/sign-up.html">
+                           <span class="btn-text">Get Started</span>
+                        </a>
+                     </div>
+                  </div>
+                  <div class="header-hamburger d-lg-none">
+                     <button type="button" class="burger-menu sidebar-toggle d-lg-none">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                     </button>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </header>
+   <!-- Header section end -->
+
+   <!-- Body main wrapper start -->
+   <main>
+
+      <!-- Breadcrumb section start -->
+      <div class="td-breadcrumb-area p-relative zi-11">
+         <div class="container">
+            <div class="row gy-50 justify-content-center">
+               <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6">
+                  <div class="breadcrumb-contents text-center">
+                     <h1 class="banner-title">Mobile Recharge Service</h1>
+                     <div class="breadcrumb-menu">
+                        <nav>
+                           <ul>
+                              <li><span><a href="index.html">Home</a></span></li>
+                              <li><span>Service Details</span></li>
+                           </ul>
+                        </nav>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="breadcrumb-bg">
+            <img src="assets/images/bg/breadcrumb-bg.jpg" alt="Breadcrumb Background">
+         </div>
+      </div>
+      <!-- Banner section end -->
+
+      <!-- Service details section start -->
+      <section class="td-service-details-section section_space-top">
+         <div class="container">
+            <div class="row justify-content-center">
+               <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-8">
+                  <div class="section-title-wrapper text-center section_title_space">
+                     <span class="section-subtitle"></span>
+                     <h2 class="section-title mb-12">Latest News & Articles</h2>
+                  </div>
+               </div>
+            </div>
+            <div class="row gy-30">
+               <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-6">
+                  <article class="single-blog-item">
+                     <div class="blog-thumb">
+                        <a href="blog-details.html">
+                           <img src="assets/images/blog/blog-thumb-01.png" alt="Blog Thumb">
+                        </a>
+                     </div>
+                     <div class="blog-contents">
+                        <div class="blog-date">
+                           <i class="fa-regular fa-clock"></i>
+                           <span>25th May, 2023</span>
+                        </div>
+                        <h3 class="title">
+                           <a href="blog-details.html">How to Start Your Own Bill Payment Business with Biller</a>
+                        </h3>
+                        <p class="description">Learn how to launch your own bill payment business using Biller. From setup to management, we’ve got you covered.</p>
+                        <a class="td-underline-btn btn-sm" href="blog-details.html">Read More</a>
+                     </div>
+                  </article>
+               </div>
+               <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-6">
+                  <article class="single-blog-item">
+                     <div class="blog-thumb">
+                        <a href="blog-details.html">
+                           <img src="assets/images/blog/blog-thumb-02.png" alt="Blog Thumb">
+                        </a>
+                     </div>
+                     <div class="blog-contents">
+                        <div class="blog-date">
+                           <i class="fa-regular fa-clock"></i>
+                           <span>25th May, 2023</span>
+                        </div>
+                        <h3 class="title">
+                           <a href="blog-details.html">Top Digital Payment Trends Resellers Should Watch in 2025</a>
+                        </h3>
+                        <p class="description">Learn how to launch your own bill payment business using Biller. From setup to management, we’ve got you covered.</p>
+                        <a class="td-underline-btn btn-sm" href="blog-details.html">Read More</a>
+                     </div>
+                  </article>
+               </div>
+               <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-6">
+                  <article class="single-blog-item">
+                     <div class="blog-thumb">
+                        <a href="blog-details.html">
+                           <img src="assets/images/blog/blog-thumb-03.png" alt="Blog Thumb">
+                        </a>
+                     </div>
+                     <div class="blog-contents">
+                        <div class="blog-date">
+                           <i class="fa-regular fa-clock"></i>
+                           <span>25th May, 2023</span>
+                        </div>
+                        <h3 class="title">
+                           <a href="blog-details.html">How Local Shops Can Go Digital with Biller Script</a>
+                        </h3>
+                        <p class="description">Learn how to launch your own bill payment business using Biller. From setup to management, we’ve got you covered.</p>
+                        <a class="td-underline-btn btn-sm" href="blog-details.html">Read More</a>
+                     </div>
+                  </article>
+               </div>
+               <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-6">
+                  <article class="single-blog-item">
+                     <div class="blog-thumb">
+                        <a href="blog-details.html">
+                           <img src="assets/images/blog/blog-thumb-04.png" alt="Blog Thumb">
+                        </a>
+                     </div>
+                     <div class="blog-contents">
+                        <div class="blog-date">
+                           <i class="fa-regular fa-clock"></i>
+                           <span>25th May, 2023</span>
+                        </div>
+                        <h3 class="title">
+                           <a href="blog-details.html">How to Start Your Own Bill Payment Business with Biller</a>
+                        </h3>
+                        <p class="description">Learn how to launch your own bill payment business using Biller. From setup to management, we’ve got you covered.</p>
+                        <a class="td-underline-btn btn-sm" href="blog-details.html">Read More</a>
+                     </div>
+                  </article>
+               </div>
+               <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-6">
+                  <article class="single-blog-item">
+                     <div class="blog-thumb">
+                        <a href="blog-details.html">
+                           <img src="assets/images/blog/blog-thumb-05.png" alt="Blog Thumb">
+                        </a>
+                     </div>
+                     <div class="blog-contents">
+                        <div class="blog-date">
+                           <i class="fa-regular fa-clock"></i>
+                           <span>25th May, 2023</span>
+                        </div>
+                        <h3 class="title">
+                           <a href="blog-details.html">Top Digital Payment Trends Resellers Should Watch in 2025</a>
+                        </h3>
+                        <p class="description">Learn how to launch your own bill payment business using Biller. From setup to management, we’ve got you covered.</p>
+                        <a class="td-underline-btn btn-sm" href="blog-details.html">Read More</a>
+                     </div>
+                  </article>
+               </div>
+               <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-6">
+                  <article class="single-blog-item">
+                     <div class="blog-thumb">
+                        <a href="blog-details.html">
+                           <img src="assets/images/blog/blog-thumb-06.png" alt="Blog Thumb">
+                        </a>
+                     </div>
+                     <div class="blog-contents">
+                        <div class="blog-date">
+                           <i class="fa-regular fa-clock"></i>
+                           <span>25th May, 2023</span>
+                        </div>
+                        <h3 class="title">
+                           <a href="blog-details.html">How Local Shops Can Go Digital with Biller Script</a>
+                        </h3>
+                        <p class="description">Learn how to launch your own bill payment business using Biller. From setup to management, we’ve got you covered.</p>
+                        <a class="td-underline-btn btn-sm" href="blog-details.html">Read More</a>
+                     </div>
+                  </article>
+               </div>
+               <div class="col-xxl-12">
+                  <!-- Pagination start -->
+                  <div class="td-pagination mt-20 d-flex justify-content-center">
+                     <nav>
+                        <ul>
+                           <li>
+                              <a href="#" class="page-prev">
+                                 <i class="far fa-angle-double-left"></i>
+                              </a>
+                           </li>
+                           <li>
+                              <a href="#" class="page-prev">
+                                 <i class="far fa-chevron-left"></i>
+                              </a>
+                           </li>
+                           <li>
+                              <a href="#">1</a>
+                           </li>
+                           <li>
+                              <span class="current">2</span>
+                           </li>
+                           <li>
+                              <a href="#">3</a>
+                           </li>
+                           <li>
+                              <a href="#">...</a>
+                           </li>
+                           <li>
+                              <a href="#">10</a>
+                           </li>
+                           <li>
+                              <a href="#" class="page-next">
+                                 <i class="far fa-chevron-right"></i>
+                              </a>
+                           </li>
+                           <li>
+                              <a href="#" class="page-next">
+                                 <i class="far fa-angle-double-right"></i>
+                              </a>
+                           </li>
+                        </ul>
+                     </nav>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+      <!-- Service details section end -->
+
+      <!-- Cta section start -->
+      <section class="td-cta-section section_space">
+         <div class="container">
+            <div class="row">
+               <div class="col-xxl-12">
+                  <div class="cta-wrapper">
+                     <div class="row gy-30 align-items-center">
+                        <div class="col-xxl-7 col-xl-7 col-lg-6">
+                           <div class="cta-contents">
+                              <div class="section-title-wrapper">
+                                 <h2 class="section-title mb-12">Ready to Start Your Bill Payment Business?</h2>
+                                 <p class="description">Join thousands of resellers who trust Biller for their bill
+                                    payment needs. Start your journey today!</p>
+                              </div>
+                              <div class="btn-inner mt-30">
+                                 <a class="td-btn primary-btn" href="../auth/sign-up.html">
+                                    <span class="btn-text">Get Started</span>
+                                 </a>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="col-xxl-5 col-xl-5 col-lg-6">
+                           <div class="cta-from-contents">
+                              <form action="#">
+                                 <div class="row gy-20">
+                                    <div class="col-xl-12">
+                                       <div class="td-form-group">
+                                          <div class="input-field">
+                                             <input type="email" id="email" placeholder="Enter your email">
+                                          </div>
+                                          <div class="cta-form-btn">
+                                             <button class="td-btn btn-secondary" type="submit">
+                                                <span class="btn-text">Subscribe Now</span>
+                                             </button>
+                                          </div>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </form>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+      <!-- Cta section end -->
+
+   </main>
+   <!-- Body main wrapper end -->
+
+   <!-- Footer area start -->
+   <footer>
+      <div class="td-footer-section footer-primary">
+         <div class="container">
+            <div class="footer-main">
+               <div class="row gy-50">
+                  <div class="col-xxl-4 col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                     <div class="footer-widget">
+                        <div class="footer-contents">
+                           <div class="footer-logo mb-25">
+                              <a href="index.html">
+                                 <img src="assets/images/logo/logo.svg" alt="Footer Logo">
+                              </a>
+                           </div>
+                           <p class="description">
+                              We are a trusted bill payment gateway offering fast, secure, and seamless utility, mobile,
+                              and DTH recharge services. Our reseller program empowers agents and entrepreneurs to grow
+                              with a white-label platform, real-time reports, and 24/7 uptime.
+                           </p>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-xxl-2 col-xl-2 col-lg-2 col-md-6 col-sm-6">
+                     <div class="footer-widget">
+                        <div class="footer-wg-head">
+                           <h5 class="title">Our Services</h5>
+                        </div>
+                        <div class="footer-links">
+                           <ul>
+                              <li><a href="index.html">Home</a></li>
+                              <li><a href="about.html">About</a></li>
+                              <li><a href="blog.html">Features</a></li>
+                              <li><a href="blog.html">Features</a></li>
+                              <li><a href="contact.html">Faq</a></li>
+                              <li><a href="contact.html">Contact</a></li>
+                           </ul>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-xxl-2 col-xl-2 col-lg-2 col-md-6 col-sm-6">
+                     <div class="footer-widget">
+                        <div class="footer-wg-head">
+                           <h5 class="title">Quick Links</h5>
+                        </div>
+                        <div class="footer-links">
+                           <ul>
+                              <li><a href="#">How It Works</a></li>
+                              <li><a href="#">Agent Registration</a></li>
+                              <li><a href="#">API Integration</a></li>
+                              <li><a href="#">Privacy Policy</a></li>
+                              <li><a href="#">Terms & Conditions</a></li>
+                              <li><a href="#">Support Center</a></li>
+                           </ul>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-xxl-3 col-xl-4 col-lg-4 col-md-6 col-sm-6">
+                     <div class="footer-widget">
+                        <div class="footer-wg-head">
+                           <h5 class="title">Get In Touch</h5>
+                        </div>
+                        <div class="footer-info">
+                           <div class="info-item">
+                              <div class="icon">
+                                 <i class="fa-regular fa-location-dot"></i>
+                              </div>
+                              <div class="text">
+                                 <p><strong>Office Address:</strong>
+                                    <a href="#" target="_blank">Suite 405, Fintech Plaza, Dhaka, Bangladesh</a>
+                              </div>
+                           </div>
+                           <div class="info-item">
+                              <div class="icon">
+                                 <i class="fa-regular fa-headset"></i>
+                              </div>
+                              <div class="text">
+                                 <p><strong> Support Line:</strong>
+                                    <a href="tel:+8801234567890">+880 1234-567890</a>
+                                 </p>
+                              </div>
+                           </div>
+                           <div class="info-item">
+                              <div class="icon">
+                                 <i class="fa-regular fa-envelope"></i>
+                              </div>
+                              <div class="text">
+                                 <p><strong>Email:</strong>
+                                    <a href="#">support@yourdomain.com</a>
+                                 </p>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="footer-copyright-area">
+            <div class="container">
+               <div class="footer-copyright">
+                  <div class="copyright-text">
+                     <p class="description">&copy; 2025 Biller. All rights reserved. Powered by <a href="#">tdevs</a>
+                     </p>
+                  </div>
+                  <div class="footer-social">
+                     <ul>
+                        <li>
+                           <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        </li>
+                        <li>
+                           <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        </li>
+                        <li>
+                           <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                        </li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </footer>
+   <!-- Footer area end -->
+
+   <!-- JS here -->
+   <script src="assets/js/jquery-3.7.1.min.js"></script>
+   <script src="assets/js/bootstrap.bundle.min.js"></script>
+   <script src="assets/js/magnific-popup.min.js"></script>
+   <script src="assets/js/select2.js"></script>
+   <script src="assets/js/swiper.min.js"></script>
+   <script src="assets/js/cookie.js"></script>
+   <script src="assets/js/main.js"></script>
+   <script>
+      // Initialize Partners Active
+      var slider = new Swiper('.partners_active', {
+         slidesPerView: 6,
+         spaceBetween: 0,
+         loop: true,
+         autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+         },
+         breakpoints: {
+            '1400': {
+               slidesPerView: 6,
+            },
+            '1200': {
+               slidesPerView: 5,
+            },
+            '992': {
+               slidesPerView: 4,
+            },
+            '768': {
+               slidesPerView: 3,
+            },
+            '576': {
+               slidesPerView: 2,
+            },
+            451: { slidesPerView: 1 },
+            '0': {
+               slidesPerView: 1,
+            },
+         },
+      });
+   </script>
+   <script>
+      // Initialize Testimonial Active
+      if ('.testimonial_active') {
+         const activitySliderFive = new Swiper('.testimonial_active', {
+            loop: true,
+            centeredSlides: true,
+            touchStartPreventDefault: false,
+            spaceBetween: 24,
+            loopedSlides: 6,
+            autoplay: {
+               delay: 3000,
+               disableOnInteraction: false,
+            },
+            slidesPerView: 3,
+            pagination: {
+               el: '.slider-pagination',
+               clickable: true,
+            },
+            navigation: {
+               nextEl: ".testimonial-btn-next",
+               prevEl: ".testimonial-btn-prev",
+            },
+            breakpoints: {
+               1400: { slidesPerView: 3 },
+               1200: { slidesPerView: 3 },
+               992: { slidesPerView: 3 },
+               768: { slidesPerView: 2 },
+               576: { slidesPerView: 1 },
+               451: { slidesPerView: 1 },
+               0: { slidesPerView: 1 },
+            }
+         });
+      }
+   </script>
+</body>
+
+</html>

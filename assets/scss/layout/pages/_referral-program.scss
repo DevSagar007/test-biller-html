@@ -1,0 +1,105 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/* Referral program Styles
+/*----------------------------------------*/
+.referral-stat-item {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+    p {
+        margin: 4px 0;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: var(--text-light);
+    }
+
+    .stat-value {
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+    .referral-link {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+}
+
+.referral-invite-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+    .label {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .title {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .referral-link {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+
+        input {
+            font-size: 14px;
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            background: #f9fafb;
+        }
+    }
+
+    .pro-tip {
+        font-size: 14px;
+        margin-top: 10px;
+        font-style: italic;
+    }
+}
+
+.referral-table-area {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+    .heading {
+        .title {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+    }
+}
+
+.tips-list {
+    list-style-type: disc;
+    padding-left: 24px;
+    margin-bottom: 16px;
+    line-height: 1.675;
+
+    li {
+        font-size: 14px;
+
+        &:not(:last-child) {
+            margin-bottom: 8px;
+        }
+    }
+}
